@@ -143,23 +143,23 @@ dialog[open]{animation:up .45s ease}.pop{display:grid;grid-template-columns:minm
 
 <style>
 .rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 6vw;background:var(--g1)}
-.rep div p{max-width:34em;font-size:clamp(16px,1.3vw,19px);line-height:2.1}.rep div p+p{margin-top:1.6em}
+.rep div p{word-break:auto-phrase;max-width:34em;font-size:clamp(16px,1.3vw,19px);line-height:2.1}.rep div p+p{margin-top:1.6em}
 @media(max-width:760px){.rep{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band rep"><h2 class="up">Reprise</h2><div class="up">
-<p>Reprise（リプライズ）は舞台用語で、同じ演目を違う形でもう一度上演すること。</p>
-<p>ここで言う「同じ演目」とは、みんなで歌う『エンターテイナー』。2026年にもらった声援へのお返しに、もっと大きな声で歌いたくなるライブを届けます。</p></div></section>
+<p>Reprise（リプライズ）は舞台用語で、同じ演目を違う形でもう一度上演すること。<br>ここで言う「同じ演目」とは、みんなで歌う『エンターテイナー』。</p>
+<p>2026年にもらった声援へのお返しに、<br>長利和季が紡いできた楽曲を、たくさんの人に聴いてもらえるように、<br>もっと大きな声で一緒に歌いたくなるライブを届けます。</p></div></section>
 
 <style>
-.tk dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(36px,5vw,72px) 0 40px;border-top:1px solid var(--ink)}
-.tk dl div{padding:22px 16px 30px 0}.tk dt{font-size:15px}.tk dd{margin:0;font:400 clamp(34px,5.4vw,80px)/1.15 var(--en);letter-spacing:-.03em}.tk dd small{font:400 16px var(--jp);letter-spacing:0}
-.tk .place{font:400 clamp(20px,2vw,28px)/1.6 var(--jp)}
+.tk dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(36px,5vw,72px) 0 40px;border-top:1px solid var(--ink)}
+.tk dl div{padding:22px 16px 30px 0}.tk dt{font-size:15px}.tk dd{margin:0;font:400 clamp(34px,4.8vw,72px)/1.15 var(--en);letter-spacing:-.03em}.tk dd small{font:400 16px var(--jp);letter-spacing:0}
+.tk .place{font:400 clamp(19px,1.7vw,26px)/1.6 var(--jp)}.tk dl .w:not(:last-child) dd{white-space:nowrap}.tk .place a{display:inline-block;padding:10px 0;font-size:16px;text-underline-offset:6px}
 .act{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center}.act p{font-size:15px;line-height:1.8;color:var(--sub)}
-@media(max-width:760px){.tk dl{grid-template-columns:repeat(2,minmax(0,1fr))}.tk dl div:last-child{grid-column:1/-1;border-top:1px solid var(--line)}}
+@media(max-width:1060px){.tk dl{grid-template-columns:repeat(2,minmax(0,1fr))}.tk dl .w{grid-column:1/-1;border-top:1px solid var(--line)}}
 </style>
 <section class="band tk" id="ticket"><h2 class="up">Ticket</h2><p>チケット</p>
-<dl><div><dt>前売</dt><dd>6,000<small> 円</small></dd></div><div><dt>当日</dt><dd>6,500<small> 円</small></dd></div><div><dt>会場</dt><dd class="place">仙台PIT<br>長町駅から徒歩5〜6分</dd></div></dl>
-<div class="act"><a class="btn red" href="https://osarikazuki.official.ec/items/167997516">チケットを買う（BASE）</a><p>入場時に、別途ドリンク代が必要です。<br>整理番号順にご入場いただきます。</p></div></section>
+<dl><div><dt>前売</dt><dd>6,000<small> 円</small></dd></div><div><dt>当日</dt><dd>6,500<small> 円</small></dd></div><div class="w"><dt>日時</dt><dd class="place">2027年6月12日（土）<br>開場 17:00<br>開演 18:00</dd></div><div class="w"><dt>会場</dt><dd class="place">仙台PIT<br>長町駅から徒歩5〜6分<br><a href="https://maps.app.goo.gl/omsgFcA6FnZ3seKQ8" target="_blank" rel="noopener">地図で行き方を見る</a></dd></div></dl>
+<div class="act"><a class="btn red" href="https://osarikazuki.official.ec/items/167997516">チケットを買う（BASE）</a><p>入場時に、別途ドリンク代が必要です。<br>整理番号順にご入場いただきます。<br>開場・開演時間は変更になる場合があります。</p></div></section>
 
 <style>
 .sg{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:var(--g2)}.sg>div{padding:clamp(56px,8vw,120px) max(5vw,20px)}
@@ -209,6 +209,7 @@ footer button{min-height:44px;padding:0;border:0;background:none;color:inherit;f
 <section class="band qa" id="faq"><h2 class="up">Q&amp;A</h2><p>よくある質問</p><div>
 <details open><summary>椅子の席はありますか？</summary><p>スタンディングでの開催を予定しています。ご高齢の方や、体調に配慮が必要な方には優先席があります。チケットをお持ちの方なら無料で、公式LINEから先着50名までお申し込みいただけます。販売状況により、座席を設ける場合があります。</p></details>
 <details><summary>チケットをなくしてしまったら？</summary><p>公式LINEから整理番号を登録しておくと、なくしたときも当日の受付で確認してご入場いただけます。チケットが届いたら、早めの登録がおすすめです。</p></details>
+<details><summary>会場へはどう行けばいいですか？</summary><p>会場は仙台PIT（仙台市太白区あすと長町2丁目2-50）です。長町駅から歩いて5〜6分です。<br><a href="https://maps.app.goo.gl/omsgFcA6FnZ3seKQ8" target="_blank" rel="noopener">Googleマップで行き方を見る</a></p></details>
 <details><summary>遠くに住んでいても買えますか？</summary><p>はい。BASEでご購入いただいたチケットは、5月29日までのご注文分を郵送します（送料はお客さまのご負担です）。5月30日以降のご注文分は、当日に会場でお渡しします。</p></details>
 </div></section>
 <style>
@@ -358,7 +359,7 @@ const draw=D=>{
  $('#members div').innerHTML=fill('#members',g.map(n=>`<h3>${esc(n)}</h3><ul>${M.map((m,i)=>m.group!==n?'':`<li><button data-m="${i}" aria-haspopup="dialog"><figure>${pic(m.photo)}</figure><b>${esc(m.name)}</b><span>${esc(m.role)}</span></button></li>`).join('')}</ul>`).join(''));
  // ライブ：近い4つと、最後に6/12
  const row=(l,pit)=>`<li><time datetime="${esc(l.date)}">${md(l.date)}<small>${esc(l.week)}</small></time><div><b>${esc(l.name)}</b><span>${esc(l.place)}<br>${esc(l.info)}</span></div><a class="btn${pit?' red':''}" href="${web(l.url)||'https://lin.ee/6FQPBFk'}">${pit?'チケットを買う':web(l.url)?'予約する':'LINEで取り置き'}</a></li>`;
- $('#list').innerHTML=(D.lives||[]).filter(l=>l.date>=today).sort((a,b)=>a.date<b.date?-1:1).slice(0,4).map(l=>row(l)).join('')+row({date:'2027-06-12',week:'土',name:'長利和季 仙台PIT ワンマンライブ “エンターテイナー Reprise”',place:'仙台PIT',info:'前売6,000円 当日6,500円',url:'https://osarikazuki.official.ec/items/167997516'},1);
+ $('#list').innerHTML=(D.lives||[]).filter(l=>l.date>=today).sort((a,b)=>a.date<b.date?-1:1).slice(0,4).map(l=>row(l)).join('')+row({date:'2027-06-12',week:'土',name:'長利和季 仙台PIT ワンマンライブ “エンターテイナー Reprise”',place:'仙台PIT',info:'17:00開場 18:00開演 前売6,000円 当日6,500円',url:'https://osarikazuki.official.ec/items/167997516'},1);
  // 運営日記：ホームには新しい2つだけ
  $('#diary div').innerHTML=fill('#diary',D.diary.slice(0,2).map(a=>`<article>${img(a.photo)?`<img src="${img(a.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<time datetime="${esc(a.date)}">${a.date.slice(0,4)}.${md(a.date)}</time><h3><a href="#${a.id}">${esc(a.title)}</a></h3><p>${esc(a.body)}</p><a class="go2" href="#${a.id}">続きを読む</a></article>`).join(''));
  // ポスター：地域ごとにまとめる。多いときは、ボタンで続きを開く
