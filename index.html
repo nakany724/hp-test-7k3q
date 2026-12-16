@@ -78,12 +78,12 @@ header nav{display:flex;gap:clamp(14px,2.6vw,36px)}header nav a{padding:12px 0;f
 header .btn{min-height:44px;padding:0 22px;font-size:15px}
 /* 最初の画面：背景は動画（hero.mp4）。動画がないときは絵 */
 .hero{position:relative;display:flex;align-items:flex-end;min-height:calc(100svh - 80px);overflow:hidden;background:#0b0b0b;color:#fff}
-.hero svg,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero video{object-position:86% 50%}
-.hero svg,.novid .hero video{display:none}.novid .hero svg{display:block}
+.hero>svg,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero video{object-position:86% 50%}
+.hero>svg,.novid .hero video{display:none}.novid .hero>svg{display:block}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0007 34%,#0000 72%),linear-gradient(90deg,#0009,#0000 62%)}
 .hero div{position:relative;z-index:1;flex:1;padding:40px 20px clamp(40px,6vw,84px) max(5vw,20px)}
 .hero nav{position:absolute;z-index:2;right:max(5vw,20px);top:20px;display:flex;gap:10px}.novid .hero nav,.novid #note,.novid #quiet{display:none}
-.hero nav button{min-height:44px;padding:0 18px;border:1px solid #fff;border-radius:44px;background:#0007;color:#fff;font:400 14px var(--jp);cursor:pointer}.hero :focus-visible{outline-color:#fff}
+.hero nav button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid #ffffffb3;border-radius:50%;background:#0006;color:#fff;cursor:pointer;transition:background .25s,color .25s}.hero nav svg{width:22px;height:22px;fill:currentColor}.hero nav svg .l{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}@media(hover:hover){.hero nav button:hover{background:#fff;color:#0b0b0b}}.hero :focus-visible{outline-color:#fff}
 @media(min-aspect-ratio:1/1){.hero.tall video{inset:0 max(5vw,20px) 0 auto;width:auto}.hero.tall nav{top:auto;bottom:clamp(40px,6vw,84px);right:auto;left:max(42vw,400px)}}
 /* 歌詞のテロップ。ふわっと出て、ふわっと消える */
 #words{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
@@ -139,7 +139,7 @@ dialog[open]{animation:up .45s ease}.pop{display:grid;grid-template-columns:minm
   <div><small>2027.6.12 Sat.<br> Sendai PIT</small><h1><em>長利和季 ワンマンライブ</em><span>エンターテイナー</span><span>Reprise</span></h1><p>ありふれた夢を、もっと大きな声で。</p><a class="btn red" href="#ticket">チケットを見る</a></div>
   <svg id="kv" viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ステージの鍵盤とマイクの向こうに、手をあげるお客さんが広がる絵"></svg>
   <div id="words" aria-hidden="true"></div>
-  <nav aria-label="背景の動画"><button id="snd">音を出す</button><button id="stp">止める</button></nav>
+  <nav aria-label="背景の動画"><button id="snd"></button><button id="stp"></button></nav>
 </section>
 
 <style>
@@ -158,7 +158,9 @@ dialog[open]{animation:up .45s ease}.pop{display:grid;grid-template-columns:minm
 </style>
 <section class="band rep"><h2 class="up">Reprise</h2><div class="up">
 <p>Reprise（リプライズ）は舞台用語で、同じ演目を違う形でもう一度上演すること。<br>ここで言う「同じ演目」とは、みんなで歌う『エンターテイナー』。</p>
-<p>2026年にもらった声援へのお返しに、<br>長利和季が紡いできた楽曲を、たくさんの人に聴いてもらえるように、<br>もっと大きな声で一緒に歌いたくなるライブを届けます。</p></div></section>
+<p>2026年にもらった声援へのお返しに、</p>
+<p>長利和季が紡いできた楽曲を、たくさんの人に聴いてもらえるように、</p>
+<p>もっと大きな声で一緒に歌いたくなるライブを届けます。</p></div></section>
 
 <style>
 .tk dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(36px,5vw,72px) 0 40px;border-top:1px solid var(--ink)}
@@ -261,7 +263,9 @@ site.inert=true;
 let lift=()=>{},drop=()=>{};
 const raise=fast=>{if(!fast)lift();root.classList.toggle('fast',fast);root.classList.remove('closed');site.inert=false;scrollTo(0,0)};
 // ---- 背景の動画。幕明けと一緒に音つきで1回、そのあとは音なしでくり返す ----
-const v=$('#bg'),hero=$('.hero'),ui=()=>{$('#snd').textContent=v.muted?'音を出す':'音を消す';$('#stp').textContent=v.paused?'再生する':'止める'};
+const v=$('#bg'),hero=$('.hero'),SP='<path d="M3 9.2v5.6h3.6L11.6 19V5L6.6 9.2z"/>',mark=(b,name,d)=>{if(b.title===name)return;b.title=name;b.setAttribute('aria-label',name);b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`},
+ // 音のマークは「いまの状態」（×＝音が出ていない）、再生のマークは「押すとどうなるか」
+ ui=()=>{mark($('#snd'),v.muted?'音を出す':'音を消す',SP+(v.muted?'<path class="l" d="M15.6 9.4l5.2 5.2M20.8 9.4l-5.2 5.2"/>':'<path class="l" d="M15 9.2a4 4 0 010 5.6M17.8 6.4a8 8 0 010 11.2"/>'));mark($('#stp'),v.paused?'再生する':'止める',v.paused?'<path d="M8 5v14l11.5-7z"/>':'<path d="M6.5 5h3.8v14H6.5zM13.7 5h3.8v14h-3.8z"/>')};ui();
 const roll=sound=>{if(root.classList.contains('novid'))return;v.currentTime=0;v.muted=!sound;v.play().catch(()=>{v.muted=true;return v.play()}).catch(()=>{}).finally(ui)};
 const shape=()=>hero.classList.toggle('tall',v.videoHeight>v.videoWidth),lost=()=>root.classList.add('novid');
 v.onloadedmetadata=shape;v.onerror=lost;
@@ -394,10 +398,10 @@ if(!PREVIEW)DATA={};   // 公開版では、シートで許可された内容だ
 let oldest=false;
 const ymd=t=>t?`${t.slice(0,4)}.${md(t)}`:'';
 // ---- YouTubeのプレイヤー。押したときに初めて読み込み、1つ再生したら、ほかは止める ----
-const yt=u=>(/^https?:\/\/(?:www\.|m\.|music\.)?(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/.exec(u||'')||[])[1],tube=x=>[x.movie,x.listen].find(yt);
+const yt=u=>(/^https?:\/\/(?:www\.|m\.|music\.)?(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/.exec(u||'')||[])[1],urls=t=>String(t||'').split(/[\s、,]+/).filter(web),tube=x=>[x.movie,...urls(x.listen)].find(yt);
 const player=x=>{const u=tube(x),id=yt(u);return`<a class="yt" href="${web(u)}" target="_blank" rel="noopener" data-yt="${id}" data-t="${(/[?&#](?:t|start)=(\d+)/.exec(u)||[])[1]||0}" aria-label="${esc(x.name)}の映像を再生する"><img src="${img(x.photo)||`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}" alt="" loading="lazy" onerror="this.remove()"><i></i></a>`};
 // 曲のボタン。リンク先のサービスの名前を、自動でつける
-const go=(u,see)=>{const n=[[/music\.youtube\./,'YouTube Music'],[/youtu\.?be/,'YouTube'],[/spotify/,'Spotify'],[/music\.apple|itunes/,'Apple Music'],[/music\.line/,'LINE MUSIC'],[/amazon/,'Amazon Music'],[/awa\.fm/,'AWA'],[/tiktok/,'TikTok'],[/instagram/,'Instagram'],[/linkco\.re|tunecore|lnk\.to/,'配信サービス一覧']].find(([k])=>k.test(new URL(u).hostname));
+const go=(u,see)=>{const n=[[/music\.youtube\./,'YouTube Music'],[/youtu\.?be/,'YouTube'],[/spotify/,'Spotify'],[/music\.apple|itunes/,'Apple Music'],[/music\.line/,'LINE MUSIC'],[/amazon/,'Amazon Music'],[/awa\.fm/,'AWA'],[/tiktok/,'TikTok'],[/instagram/,'Instagram'],[/linkco\.re|tunecore|lnk\.to|big-up/,'アプリを選ぶ'],[/deezer/,'Deezer'],[/tidal/,'TIDAL'],[/recochoku/,'レコチョク'],[/mora\.jp/,'mora']].find(([k])=>k.test(new URL(u).hostname));
  const film=see&&n?.[1]!=='YouTube Music'||n?.[1]==='YouTube';return`<a class="lk${film?' film':''}" href="${web(u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${film?'M8 5.2v13.6L19 12z':'M9 17.5V6l10-2v11.5M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z'}"/></svg><span><small>${film?'映像を見る':'曲を聴く'}</small>${n?n[1]:film?'映像のページ':'曲のページ'}</span></a>`};
 let playing=null;const stopTube=()=>{if(playing)playing.box.replaceWith(playing.a);playing=null};
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-yt]');if(!a||PREVIEW||location.protocol==='file:'||e.metaKey||e.ctrlKey)return;   // プレイヤーを出せない環境では、YouTubeを開く
@@ -406,11 +410,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-yt]');if(
  a.replaceWith(box);playing={a,box};box.firstChild.focus()});
 const PAGES={
  news:{h:'News',p:'お知らせ',back:'#news',toc:n=>ymd(n.start),one:n=>`<span class="k">${ymd(n.start)}　${esc(n.kind)}${n.start>today?`　<span class="tag">${md(n.start)}から表示</span>`:''}</span><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${web(n.url)?`<div class="act"><a class="btn" href="${web(n.url)}">${esc(n.label||'くわしく見る')}</a></div>`:''}`},
- songs:{h:'Songs',p:'当日までに聴いておきたい曲',back:'#songs',one:x=>`${x.lead?`<span class="k">${esc(x.lead)}</span>`:''}<h3>${esc(x.name)}</h3>${x.body?`<p>${esc(x.body)}</p>`:''}<div class="see">${tube(x)?player(x):img(x.photo)?`<img src="${img(x.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:PREVIEW?'<div class="yt"><i></i><em>ここで映像を再生できます</em></div>':''}${[...new Set([x.movie,x.listen])].filter(web).map(u=>go(u,u===x.movie)).join('')||(PREVIEW?go('https://www.youtube.com/',1)+go('https://open.spotify.com/',0):'')}</div>${x.fav?`<blockquote><b>${esc(x.favby)}の一曲</b>${esc(x.fav)}</blockquote>`:''}`},
+ songs:{h:'Songs',p:'',back:'#songs',one:x=>`${x.lead?`<span class="k">${esc(x.lead)}</span>`:''}<h3>${esc(x.name)}</h3>${x.body?`<p>${esc(x.body)}</p>`:''}<div class="see">${tube(x)?player(x):img(x.photo)?`<img src="${img(x.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:PREVIEW?'<div class="yt"><i></i><em>ここで映像を再生できます</em></div>':''}${[...new Set([x.movie,...urls(x.listen)])].filter(web).map(u=>go(u,u===x.movie)).join('')||(PREVIEW?go('https://www.youtube.com/',1)+go('https://linkco.re/',0):'')}</div>${x.fav?`<blockquote><b>${esc(x.favby)}の一曲</b>${esc(x.fav)}</blockquote>`:''}`},
  diary:{h:'Diary',p:'運営日記。ワンマンライブができるまで',back:'#diary',toc:a=>ymd(a.date),one:a=>`<time datetime="${esc(a.date)}">${ymd(a.date)}</time><h3>${esc(a.title)}</h3>${img(a.photo)?`<img src="${img(a.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<p>${esc(a.body)}</p>${web(a.url)?`<div class="act"><a class="btn" href="${web(a.url)}">くわしく見る</a></div>`:''}<small>書いた人：${esc(a.by)}</small>`}};
 const main=$('main'),page=$('#page');
 const show=(kind,id)=>{playing=null;const P=PAGES[kind];let L=[...(DATA[kind]||[])];if(kind==='diary'&&oldest)L.reverse();
- page.innerHTML=`<section class="band pg"><a class="back" href="${P.back}">← ホームに戻る</a><h2 tabindex="-1">${P.h}</h2><p>${P.p}</p>
+ page.innerHTML=`<section class="band pg"><a class="back" href="${P.back}">← ホームに戻る</a><h2 tabindex="-1">${P.h}</h2>${P.p?`<p>${P.p}</p>`:''}
  ${kind==='diary'&&L.length>1?`<div class="order"><button data-o="0" aria-pressed="${!oldest}">新しい順</button><button data-o="1" aria-pressed="${oldest}">はじめから読む</button></div>`:''}
  <div class="two"><details class="toc"${innerWidth>760?' open':''}><summary>目次</summary><ol>${L.map(x=>`<li><a href="#${x.id}">${P.toc?`<time>${P.toc(x)}</time>`:''}${esc(x.name||x.title)}</a></li>`).join('')}</ol></details>
  <div class="feed">${L.length?L.map(x=>`<article id="${x.id}"${x.ph?' class="ph2"':''}>${P.one(x)}</article>`).join(''):'<p>準備中です。</p>'}<div class="act"><a class="btn red" href="#ticket">チケットを見る</a><a class="btn" href="${P.back}">ホームに戻る</a></div></div></div></section>`;
@@ -429,7 +433,7 @@ const word=()=>{const W=DATA.words||[],sp=innerWidth<=760;
  if(!W.length||document.hidden||main.hidden||held||root.classList.contains('closed')||scrollY>hero.offsetHeight*.6||box.childElementCount>=(sp?1:2))return;
  if(from!==W){bag=[];from=W}if(!bag.length)bag=[...W].sort(()=>Math.random()-.5);
  const w=bag.pop();if([...box.children].some(e=>e.dataset.t===w.text))return;   // 同じ言葉を二重に出さない
- const a=document.createElement('a'),i=(DATA.songs||[]).findIndex(q=>q.name===w.song&&!q.ph),g=w.url||(i>=0&&DATA.songs[i].listen)||'',u=/^https?:/.test(g)?g:'';
+ const a=document.createElement('a'),i=(DATA.songs||[]).findIndex(q=>q.name===w.song&&!q.ph),g=w.url||(i>=0&&urls(DATA.songs[i].listen)[0])||'',u=/^https?:/.test(g)?g:'';
  a.href=u||(i>=0?'#'+DATA.songs[i].id:'#songs-all');if(u){a.target='_blank';a.rel='noopener'}   // リンクがなければ、曲の紹介ページへ
  a.tabIndex=-1;a.dataset.t=w.text;a.textContent=String(w.text).replace(/\r/g,'').trim();const t=document.createElement('small');t.textContent='♪ '+(w.song||'曲を聴く');a.append(t);
  const end=()=>a.remove();a.onanimationend=end;if(matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(end,8000);box.append(a);
