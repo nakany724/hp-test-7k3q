@@ -247,6 +247,18 @@ footer button{min-height:44px;padding:0;border:0;background:none;color:inherit;f
 <section class="band ps" id="posters"><h2 class="up">Posters</h2><p>ポスターを貼ってくださっているお店</p><div></div></section>
 <section class="band iv" id="invitation"><h2 class="up">Invitation</h2><p>音楽を学ぶみなさんへのご招待</p><div></div></section>
 
+<style>
+/* 項目ごとの背景画像（更新シートの「背景画像」タブ）。縦に長い項目でも写真が拡大されすぎないよう、画面の大きさのまま止めて見せる */
+.has-bg{position:relative;isolation:isolate;color:var(--ink)}
+.bgpic{position:absolute;inset:0;z-index:-1}.bgpic img{position:sticky;top:0;display:block;width:100%;height:100%;max-height:100vh;max-height:100lvh;object-fit:cover}
+.bgpic::after{content:"";position:absolute;inset:0;background:#0b0b0b9e}.on-light .bgpic::after{background:#ffffffcc}
+.on-dark{--ink:#fff;--sub:#e6e6e6;--line:#ffffff73;--g2:#ffffff2b}.has-bg.on-dark{background:#0b0b0b}
+.on-light{--sub:#3d3d3d;--line:#0000004d}.has-bg.on-light{background:#fff}
+.on-dark .btn:not(.red):hover{color:#0b0b0b}.has-bg.sg svg{visibility:hidden}
+/* 白いカードの中は、背景が暗くてもいつもの色 */
+.has-bg.sp li>*,.has-bg.ps li{--ink:#0b0b0b;--sub:#595959;--line:#cfcfcf;background:#fff;color:#0b0b0b}.on-dark.iv li img{padding:8px;background:#fff}
+.has-bg.ln h2+p{color:var(--sub)}.on-light.ln .btn{border-color:var(--ink);color:var(--ink)}.on-light.ln .btn:hover{background:var(--ink);color:#fff}.on-light.ln :focus-visible{outline-color:var(--ink)}
+</style>
 <section class="band ln"><div><h2>LINE</h2><p>整理番号の登録、優先席のお申し込み、最新のお知らせは、長利和季の公式LINEで受け付けています。</p></div><a class="btn" href="https://lin.ee/6FQPBFk">友だちに追加する</a></section>
 </main>
 <footer><a href="https://www.instagram.com/osari_kazuki/">Instagram</a><a href="https://x.com/osari_kazuki">X</a><a href="https://youtube.com/@osari_kazuki">YouTube</a><a href="https://www.tiktok.com/@osarikazuki">TikTok</a><button id="again">もう一度幕明け</button>
@@ -360,7 +372,18 @@ const img=u=>{const g=/^https:\/\/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]i
 const pic=u=>img(u)?`<img src="${img(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:person;
 const person='<svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="42" r="15" fill="#c6c6c6"/><path d="M10 100C10 74 24 63 40 63s30 11 30 37z" fill="#c6c6c6"/></svg>';
 let allShops=false;
+// 項目ごとの背景画像。画像が出せないときは、いつもの背景に戻す
+const SEC={'お知らせ':'#news',Reprise:'.rep',Ticket:'#ticket',Songs:'#songs',Members:'#members',Live:'#live',Diary:'#diary','Q&A':'#faq',Sponsors:'#sponsors',Posters:'#posters',Invitation:'#invitation',LINE:'.ln'};
+const wide=(u,w)=>PREVIEW&&/^[\w-]+\.jpg$/.test(u)?u:img(u).replace(/=w1400$/,'=w'+w);
+const backs=L=>{for(const k in SEC){const s=$('main '+SEC[k]),b=(L||[]).find(x=>x.at===k&&wide(x.photo,1)),old=s.querySelector('.bgpic'),sign=b?JSON.stringify(b):'';
+ if((old?.dataset.k||'')===sign)continue;
+ old?.remove();s.classList.remove('has-bg','on-dark','on-light');if(!b)continue;
+ const p=document.createElement('picture'),i=new Image,at={'上':'50% 0','下':'50% 100%','左':'0 50%','右':'100% 50%'}[b.pos]||'50% 50%',m=document.createElement('source');
+ p.className='bgpic';p.dataset.k=sign;m.media='(max-width:760px)';m.srcset=wide(b.sp,1200)||wide(b.photo,1200);
+ i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.style.objectPosition=at;i.onerror=()=>{p.hidden=true;s.classList.remove('has-bg','on-dark','on-light')};
+ p.append(m,i);s.prepend(p);i.src=wide(b.photo,2000);s.classList.add('has-bg',/^明/.test(b.tone)?'on-light':'on-dark')}};
 const draw=D=>{
+ backs(D.backs);
  // それぞれに住所（#diary-20261216 など）をつける
  const key=(list,pre,f)=>{const n={};list.forEach(x=>{const k=pre+(f(x)||'0');n[k]=(n[k]||0)+1;x.id=k+(n[k]>1?'-'+n[k]:'')})},num=t=>String(t||'').replace(/\D/g,'');
  D.news=(D.news||[]).filter(n=>PREVIEW||!n.start||n.start<=today).sort((a,b)=>(a.start||'')<(b.start||'')?1:-1);key(D.news,'news-',n=>num(n.start));
@@ -463,7 +486,7 @@ paint();route();
 {const bar=document.createElement('div');bar.id='test';
 bar.innerHTML=`<style>#test{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:10px;align-items:center;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#fff;color:#111;border-top:1px solid #111;font:400 14px/1.5 var(--jp)}#test span{flex:1;min-width:0}#test button{flex:none;min-height:40px;padding:6px 14px;border:1px solid #111;border-radius:6px;background:#fff;color:#111;font:inherit;cursor:pointer}#test .ng{color:#a30f1b;font-weight:700}@media(max-width:760px){#test i{display:none}}#test i{font-style:normal}</style><span role="status">読んでいます…</span><button>読み直す</button><button>帯を消す</button>`;
 document.body.append(bar);
-const [go,off]=bar.querySelectorAll('button'),msg=bar.querySelector('span'),names={news:'お知らせ',songs:'楽曲',words:'歌詞',members:'メンバー',sponsors:'協賛',diary:'日記',posters:'ポスター',invites:'招待',lives:'ライブ'};let old='',busy=false;
+const [go,off]=bar.querySelectorAll('button'),msg=bar.querySelector('span'),names={news:'お知らせ',songs:'楽曲',words:'歌詞',members:'メンバー',sponsors:'協賛',diary:'日記',posters:'ポスター',invites:'招待',backs:'背景',lives:'ライブ'};let old='',busy=false;
 const read=async()=>{if(busy)return;busy=true;try{const x=await(await fetch(SHEET_URL)).json(),s=JSON.stringify(x);if(s!==old){old=s;DATA=x;paint()}
  msg.className='';msg.innerHTML='テスト用　'+new Date().toLocaleTimeString('ja-JP')+'<i>　'+Object.entries(names).map(([k,n])=>n+(x[k]?.places??(x[k]||[]).length)).join('・')+'</i>'}
 catch(e){msg.className='ng';msg.textContent='シートを読めませんでした'}busy=false};
