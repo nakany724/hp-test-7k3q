@@ -72,7 +72,7 @@ html.fast #curtain,html.fast #curtain *{transition:none}
 
 <div id="site">
 <style>
-header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:clamp(14px,3vw,40px);height:80px;padding:0 max(5vw,20px);background:#fff}
+header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:clamp(14px,3vw,40px);height:80px;padding:0 max(5vw,20px);background:#fff;box-shadow:0 1px 0 #0000001f,0 6px 20px #00000024}
 header>a:first-child{margin-right:auto}header .logo{display:block;width:150px;height:60px;color:#0d0d18}
 header nav{display:flex;gap:clamp(14px,2.6vw,36px)}header nav a{padding:12px 0;font:400 15px/1.2 var(--en);text-decoration:none}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 header .btn{min-height:44px;padding:0 22px;font-size:15px}
@@ -97,7 +97,7 @@ h1{margin:14px 0 22px;font:500 clamp(36px,5.2vw,84px)/1.22 var(--jp);letter-spac
 .hero p{margin-bottom:34px;font-size:clamp(16px,1.35vw,20px)}
 .call #note{font-size:15px}
 html:not(.closed):not(.fast) .hero div>*{animation:up 1.1s 2.5s ease both}html:not(.closed):not(.fast) .hero div>:nth-child(n+3){animation-delay:2.9s}
-@media(max-width:760px){header{flex-wrap:wrap;gap:0;height:auto;padding-top:8px}header .logo{width:125px;height:50px}.hero small br{display:none}.hero h1{margin-top:8px}header nav{order:3;width:100%;gap:0;justify-content:space-between;overflow-x:auto;scrollbar-width:none}header nav a{flex:none;padding:14px 3px;font-size:14.5px}.hero{min-height:calc(100svh - 106px)}html{scroll-padding-top:116px}}
+@media(max-width:760px){header{flex-wrap:wrap;gap:0;height:auto;padding-top:8px}header .logo{width:125px;height:50px}.hero small br{display:none}.hero h1{margin-top:8px}header nav{order:3;width:calc(100% + 2*max(5vw,20px));margin:8px calc(-1*max(5vw,20px)) 0;padding:0 6px;gap:0;border-top:1px solid #e2e2e2;overflow-x:auto;scrollbar-width:none}header nav a{flex:1 0 auto;padding:14px 4px;font-size:14.5px;text-align:center;background:linear-gradient(#cfcfcf,#cfcfcf) 0 50%/1px 16px no-repeat}header nav a:first-child,header nav a[hidden]+a:nth-child(2){background:none}.hero{min-height:calc(100svh - 112px)}html{scroll-padding-top:116px}}
 </style>
 <header><a href="#home"><svg class="logo" viewBox="0 0 1200 479" role="img" aria-label="エンターテイナー Reprise ホームへ"><use href="#logo"/></svg></a><nav aria-label="メニュー"><a href="#news-all" data-s="#news">News</a><a href="#songs-all">Songs</a><a href="#members" data-s="#members">Members</a><a href="#live">Live</a><a href="#diary-all" data-s="#diary">Diary</a><a href="#faq">Q&amp;A</a></nav><a class="btn red" href="#ticket">チケット</a></header>
 <style>
@@ -389,7 +389,7 @@ const word=()=>{const W=DATA.words||[],sp=innerWidth<=760;
  const R=e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()},H=hero.getBoundingClientRect(),W2=a.offsetWidth,H2=a.offsetHeight;
  const busy=[...document.querySelectorAll('#home>div:not(#words)>*,#home nav button')].map(e=>e.matches('a,button')?e.getBoundingClientRect():R(e)).concat([...box.children].filter(e=>e!==a).map(e=>({left:H.left+e.offsetLeft,top:H.top+e.offsetTop,right:H.left+e.offsetLeft+e.offsetWidth,bottom:H.top+e.offsetTop+e.offsetHeight})));
  // スマホは画面の高さがまちまちなので、毎回ちがう候補を60か所つくって選ぶ
- const ok=(sp?Array.from({length:60},()=>[2+Math.random()*Math.max(0,97-100*W2/H.width-2),2+Math.random()*50]):SPOT.pc).filter(q=>{const l=H.left+H.width*q[0]/100,t=H.top+H.height*q[1]/100;return q+''!==lastSpot&&l+W2<H.right-8&&t+H2+16<(sp?busy[0].top:H.bottom)&&!busy.some(b=>l<b.right+10&&b.left-10<l+W2&&t-4<b.bottom&&b.top<t+H2+10)});
+ const ok=(sp?Array.from({length:60},()=>[2+Math.random()*Math.max(0,97-100*W2/H.width-2),2+Math.random()*50]):[...SPOT.pc,...Array.from({length:40},(_,i)=>[4+Math.random()*Math.max(0,93-100*W2/H.width),i%2?3+Math.random()*13:58+Math.random()*24])]).filter(q=>{const l=H.left+H.width*q[0]/100,t=H.top+H.height*q[1]/100;return q+''!==lastSpot&&l+W2<H.right-8&&t+H2+16<(sp?busy[0].top:H.bottom)&&!busy.some(b=>l<b.right+10&&b.left-10<l+W2&&t-(sp?4:18)<b.bottom&&b.top<t+H2+(sp?10:20))});
  if(!ok.length){a.remove();bag.push(w);return}
  const q=ok[Math.random()*ok.length|0];lastSpot=q+'';a.style.left=q[0]+'%';a.style.top=q[1]+'%'};
 setInterval(()=>{shown=root.classList.contains('closed')?0:shown+1;if(shown>=2)word()},2600);   // 幕が開ききってから始まる
