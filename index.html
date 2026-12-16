@@ -99,7 +99,7 @@ h1{margin:14px 0 22px;font:500 clamp(36px,5.2vw,84px)/1.22 var(--jp);letter-spac
 html:not(.closed):not(.fast) .hero div>*{animation:up 1.1s 2.5s ease both}html:not(.closed):not(.fast) .hero div>:nth-child(n+3){animation-delay:2.9s}
 @media(max-width:760px){header{flex-wrap:wrap;gap:0;height:auto;padding-top:8px}header .logo{width:125px;height:50px}.hero small br{display:none}.hero h1{margin-top:8px}header nav{order:3;width:calc(100% + 2*max(5vw,20px));margin:8px calc(-1*max(5vw,20px)) 0;padding:0 6px;gap:0;border-top:1px solid #e2e2e2;overflow-x:auto;scrollbar-width:none}header nav a{flex:1 0 auto;padding:14px 4px;font-size:14.5px;text-align:center;background:linear-gradient(#cfcfcf,#cfcfcf) 0 50%/1px 16px no-repeat}header nav a:first-child,header nav a[hidden]+a:nth-child(2){background:none}.hero{min-height:calc(100svh - 112px)}html{scroll-padding-top:116px}}
 </style>
-<header><a href="#home"><svg class="logo" viewBox="0 0 1200 479" role="img" aria-label="エンターテイナー Reprise ホームへ"><use href="#logo"/></svg></a><nav aria-label="メニュー"><a href="#news-all" data-s="#news">News</a><a href="#songs-all">Songs</a><a href="#members" data-s="#members">Members</a><a href="#live">Live</a><a href="#diary-all" data-s="#diary">Diary</a><a href="#faq">Q&amp;A</a></nav><a class="btn red" href="#ticket">チケット</a></header>
+<header><a href="#home"><svg class="logo" viewBox="0 0 1200 479" role="img" aria-label="エンターテイナー Reprise ホームへ"><use href="#logo"/></svg></a><nav aria-label="メニュー"><a href="#news-all" data-s="#news">News</a><a href="#songs-all">Songs</a><a href="#members" data-s="#members">Members</a><a href="#live">Live</a><a href="#diary-all" data-s="#diary">Diary</a><a href="#faq">Q&amp;A</a></nav><a class="btn red" data-tk href="#ticket">チケット</a></header>
 <style>
 .more{display:flex;justify-content:flex-end;margin-top:34px}
 .pg{padding-top:clamp(36px,5vw,72px)}.pg .back{display:inline-block;margin-bottom:28px;padding:10px 0;font-size:16px}
@@ -136,7 +136,7 @@ dialog[open]{animation:up .45s ease}.pop{display:grid;grid-template-columns:minm
 <main>
 <section class="hero" id="home">
   <video id="bg" playsinline muted preload="auto" aria-hidden="true"></video>
-  <div><small>2027.6.12 Sat.<br> Sendai PIT</small><h1><em>長利和季 ワンマンライブ</em><span>エンターテイナー</span><span>Reprise</span></h1><p>ありふれた夢を、もっと大きな声で。</p><a class="btn red" href="#ticket">チケットを見る</a></div>
+  <div><small>2027.6.12 Sat.<br> Sendai PIT</small><h1><em>長利和季 ワンマンライブ</em><span>エンターテイナー</span><span>Reprise</span></h1><p>ありふれた夢を、もっと大きな声で。</p><a class="btn red" data-tk href="#ticket">チケットを見る</a></div>
   <svg id="kv" viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ステージの鍵盤とマイクの向こうに、手をあげるお客さんが広がる絵"></svg>
   <div id="words" aria-hidden="true"></div>
   <nav aria-label="背景の動画"><button id="snd"></button><button id="stp"></button></nav>
@@ -149,18 +149,18 @@ dialog[open]{animation:up .45s ease}.pop{display:grid;grid-template-columns:minm
 .tag{display:inline-block;margin-top:6px;padding:2px 10px;border:1px dashed var(--sub);font-size:14px;line-height:1.6;color:var(--sub)}
 @media(max-width:760px){.nw li{grid-template-columns:minmax(0,1fr)}.nw .btn{justify-self:start;margin-top:6px}}
 </style>
-<section class="band nw" id="news" aria-label="お知らせ"><ul></ul><div class="more"><a class="btn" href="#news-all">お知らせの一覧</a></div></section>
+<section class="band nw" id="news" data-sec="お知らせ" aria-label="お知らせ"><ul></ul><div class="more"><a class="btn" data-btn href="#news-all">お知らせの一覧</a></div></section>
 
 <style>
 .rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 6vw;background:var(--g1)}
-.rep div p{word-break:auto-phrase;max-width:34em;font-size:clamp(16px,1.3vw,19px);line-height:2.1}.rep div p+p{margin-top:1.6em}
+.rep .bd p{word-break:auto-phrase;max-width:34em;font-size:clamp(16px,1.3vw,19px);line-height:2.1}.rep .bd p+p{margin-top:1.6em}
 @media(max-width:760px){.rep{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band rep"><h2 class="up">Reprise</h2><div class="up">
+<section class="band rep" id="reprise" data-sec="Reprise"><div><h2 class="up">Reprise</h2></div><div class="up"><x-text class="bd">
 <p>Reprise（リプライズ）は舞台用語で、同じ演目を違う形でもう一度上演すること。<br>ここで言う「同じ演目」とは、みんなで歌う『エンターテイナー』。</p>
 <p>2026年にもらった声援へのお返しに、</p>
 <p>長利和季が紡いできた楽曲を、たくさんの人に聴いてもらえるように、</p>
-<p>もっと大きな声で一緒に歌いたくなるライブを届けます。</p></div></section>
+<p>もっと大きな声で一緒に歌いたくなるライブを届けます。</p></x-text></div></section>
 
 <style>
 .tk dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(36px,5vw,72px) 0 40px;border-top:1px solid var(--ink)}
@@ -169,9 +169,9 @@ dialog[open]{animation:up .45s ease}.pop{display:grid;grid-template-columns:minm
 .act{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center}.act p{font-size:15px;line-height:1.8;color:var(--sub)}
 @media(max-width:1060px){.tk dl{grid-template-columns:repeat(2,minmax(0,1fr))}.tk dl .w{grid-column:1/-1;border-top:1px solid var(--line)}}
 </style>
-<section class="band tk" id="ticket"><h2 class="up">Ticket</h2><p>チケット</p>
+<section class="band tk" id="ticket" data-sec="Ticket"><h2 class="up">Ticket</h2><p>チケット</p>
 <dl><div><dt>前売</dt><dd>6,000<small> 円</small></dd></div><div><dt>当日</dt><dd>6,500<small> 円</small></dd></div><div class="w"><dt>日時</dt><dd class="place">2027年6月12日（土）<br>開場 17:00<br>開演 18:00</dd></div><div class="w"><dt>会場</dt><dd class="place">仙台PIT<br>長町駅から徒歩5〜6分<br><a href="https://maps.app.goo.gl/omsgFcA6FnZ3seKQ8" target="_blank" rel="noopener">地図で行き方を見る</a></dd></div></dl>
-<div class="act"><a class="btn red" href="https://osarikazuki.official.ec/items/167997516">チケットを買う（BASE）</a><p>入場時に、別途ドリンク代が必要です。<br>整理番号順にご入場いただきます。<br>開場・開演時間は変更になる場合があります。</p></div></section>
+<div class="act"><a class="btn red" data-btn href="https://osarikazuki.official.ec/items/167997516">チケットを買う（BASE）</a><x-text class="bd"><p>入場時に、別途ドリンク代が必要です。<br>整理番号順にご入場いただきます。<br>開場・開演時間は変更になる場合があります。</p></x-text></div></section>
 
 <style>
 .sg{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:var(--g2)}.sg>div{padding:clamp(56px,8vw,120px) max(5vw,20px)}
@@ -179,7 +179,7 @@ dialog[open]{animation:up .45s ease}.pop{display:grid;grid-template-columns:minm
 .sg svg{display:block;width:100%;height:100%;min-height:340px;background:#0b0b0b}
 @media(max-width:760px){.sg{grid-template-columns:minmax(0,1fr)}.sg svg{height:56vw;min-height:230px}}
 </style>
-<section class="sg" id="songs"><div><h2 class="up">Songs</h2><p>楽曲紹介</p><h3>エンターテイナー</h3><p>ライブの最初に歌う、約30秒の曲。当日は、会場のみんなで歌います。歌えるようになってから来ると、もっと楽しいです。</p><a class="btn" href="#songs-all">曲の紹介をぜんぶ見る</a></div>
+<section class="sg" id="songs" data-sec="Songs"><div><h2 class="up">Songs</h2><p>楽曲紹介</p><x-text class="bd"><h3>エンターテイナー</h3><p>ライブの最初に歌う、約30秒の「幕明け」の曲。当日は、会場のみんなで歌います。</p></x-text><a class="btn" data-btn href="#songs-all">曲の紹介をぜんぶ見る</a></div>
 <svg id="wave" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="映像が入る場所。仮の絵として音の波形"></svg></section>
 
 <style>
@@ -189,7 +189,7 @@ dialog[open]{animation:up .45s ease}.pop{display:grid;grid-template-columns:minm
 .mb h3{margin:clamp(54px,7vw,100px) 0 0;padding-top:20px;border-top:1px solid var(--ink);font:500 clamp(20px,2vw,28px)/1.5 var(--jp)}.mb h3+ul{margin-top:28px}
 @media(max-width:760px){.mb ul{grid-template-columns:repeat(2,minmax(0,1fr))}.mb b{font-size:17px}}
 </style>
-<section class="band mb" id="members"><h2 class="up">Members</h2><p>いっしょに舞台をつくる人たち。写真を押すと、紹介が見られます</p><div></div></section>
+<section class="band mb" id="members" data-sec="Members"><h2 class="up">Members</h2><p>いっしょに舞台をつくる人たち。写真を押すと、紹介が見られます</p><div></div></section>
 
 <style>
 .lv ul{list-style:none;margin:clamp(36px,5vw,72px) 0 0;padding:0;border-top:1px solid var(--ink)}
@@ -199,7 +199,7 @@ dialog[open]{animation:up .45s ease}.pop{display:grid;grid-template-columns:minm
 .lv .btn{min-height:46px;padding:0 18px;font-size:15px}
 @media(max-width:760px){.lv li{grid-template-columns:minmax(0,1fr)}.lv .btn{justify-self:start;margin-top:8px}}
 </style>
-<section class="band lv" id="live" style="background:var(--g1)"><h2 class="up">Live</h2><p>次に会えるライブ</p><ul id="list"></ul></section>
+<section class="band lv" id="live" data-sec="Live" style="background:var(--g1)"><h2 class="up">Live</h2><p>ワンマンライブまでに会えるライブ</p><ul id="list"></ul></section>
 
 <style>
 .di>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px) 5vw;margin-top:clamp(36px,5vw,72px)}
@@ -207,7 +207,7 @@ dialog[open]{animation:up .45s ease}.pop{display:grid;grid-template-columns:minm
 .di time{font:300 22px/1.4 var(--en)}.di h3{margin:6px 0 12px;font:500 clamp(19px,1.7vw,25px)/1.6 var(--jp)}.di article p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.di .go2{display:inline-block;padding:10px 0;font-size:15px}.di small{display:block;margin-top:12px;font-size:15px;color:var(--sub)}
 @media(max-width:760px){.di>div{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band di" id="diary"><h2 class="up">Diary</h2><p>運営日記。ワンマンライブができるまで</p><div></div><section class="more"><a class="btn" href="#diary-all">日記を続けて読む</a></section></section>
+<section class="band di" id="diary" data-sec="Diary"><h2 class="up">Diary</h2><p>運営日記。ワンマンライブができるまで</p><div></div><section class="more"><a class="btn" data-btn href="#diary-all">日記を続けて読む</a></section></section>
 
 <style>
 .qa{background:var(--g1)}.qa>div{margin-top:clamp(36px,5vw,72px);border-top:1px solid var(--ink)}
@@ -218,7 +218,7 @@ footer{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;padding:36px
 footer button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:400 15px var(--jp);text-decoration:underline;text-underline-offset:5px;cursor:pointer}footer p{flex-basis:100%;font-size:14px;line-height:1.8;color:var(--sub)}
 @media(max-width:760px){.ln{grid-template-columns:minmax(0,1fr)}.ln .btn{justify-self:start}}
 </style>
-<section class="band qa" id="faq"><h2 class="up">Q&amp;A</h2><p>よくある質問</p><div>
+<section class="band qa" id="faq" data-sec="Q&amp;A"><h2 class="up">Q&amp;A</h2><p>よくある質問</p><div>
 <details open><summary>椅子の席はありますか？</summary><p>スタンディングでの開催を予定しています。ご高齢の方や、体調に配慮が必要な方には優先席があります。チケットをお持ちの方なら無料で、公式LINEから先着50名までお申し込みいただけます。販売状況により、座席を設ける場合があります。</p></details>
 <details><summary>チケットをなくしてしまったら？</summary><p>公式LINEから整理番号を登録しておくと、なくしたときも当日の受付で確認してご入場いただけます。チケットが届いたら、早めの登録がおすすめです。</p></details>
 <details><summary>会場へはどう行けばいいですか？</summary><p>会場は仙台PIT（仙台市太白区あすと長町2丁目2-50）です。長町駅から歩いて5〜6分です。<br><a href="https://maps.app.goo.gl/omsgFcA6FnZ3seKQ8" target="_blank" rel="noopener">Googleマップで行き方を見る</a></p></details>
@@ -230,36 +230,40 @@ footer button{min-height:44px;padding:0;border:0;background:none;color:inherit;f
 .sp .ph{border-style:dashed;color:var(--sub);font-size:15px!important}.sp h3{margin:56px 0 12px;font:500 18px/1.6 var(--jp)}
 @media(max-width:760px){.sp ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="band sp" id="sponsors"><h2 class="up">Sponsors</h2><p>この公演を応援してくださるみなさま</p><div></div></section>
+<section class="band sp" id="sponsors" data-sec="Sponsors"><h2 class="up">Sponsors</h2><p>この公演を応援してくださるみなさま</p><div></div></section>
 <style>
 .ps{background:var(--g1)}.ps h3,.iv h3{margin:clamp(36px,4vw,56px) 0 14px;font:500 18px/1.6 var(--jp)}
 .ps ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0}
 .ps li{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}.ps li img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.ps li img.wide{object-fit:contain;padding:0 12%;border-bottom:1px solid var(--line)}.ps li div{flex:1;padding:20px 22px}
 .ps b{display:block;font-weight:500;font-size:18px;line-height:1.5}.ps small{display:block;margin-bottom:4px;font-size:14px;color:var(--sub)}.ps li p{margin-top:8px;font-size:15px;line-height:1.8;color:var(--sub)}
 .ps li a{display:block;padding:14px 22px;border-top:1px solid var(--line);font-size:15px;text-decoration:none}.ps li a:hover{text-decoration:underline;text-underline-offset:5px}
-.iv .lead{word-break:auto-phrase;max-width:38em;margin-top:clamp(28px,4vw,56px);font-size:17px;line-height:2.1}
 .iv dl{display:flex;flex-wrap:wrap;gap:20px clamp(36px,6vw,90px);margin:36px 0 0;padding:26px 0;border-block:1px solid var(--ink)}.iv dt{font-size:15px;color:var(--sub)}.iv dd{margin:0;font:400 clamp(44px,5.4vw,84px)/1.1 var(--en)}.iv dd small{margin-left:6px;font:400 17px var(--jp)}
 .iv ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5vw;margin:0;padding:0}.iv li{display:flex;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}.iv li img{flex:none;width:130px;height:72px;object-fit:contain}
 .iv li b{display:block;font-weight:500;font-size:18px;line-height:1.6}.iv li small{font-size:14px;color:var(--sub)}.iv li p{font-size:15px;line-height:1.8}
 .ps .ph{border-style:dashed;color:var(--sub)}.iv .ph{border-bottom-style:dashed;color:var(--sub)}.ps .act{margin-top:28px}
 @media(max-width:760px){.ps ul,.iv ul{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band ps" id="posters"><h2 class="up">Posters</h2><p>ポスターを貼ってくださっているお店</p><div></div></section>
-<section class="band iv" id="invitation"><h2 class="up">Invitation</h2><p>音楽を学ぶみなさんへのご招待</p><div></div></section>
+<section class="band ps" id="posters" data-sec="Posters"><h2 class="up">Posters</h2><p>ポスターを貼ってくださっているお店</p><div></div></section>
+<section class="band iv" id="invitation" data-sec="Invitation"><h2 class="up">Invitation</h2><p>音楽を学ぶみなさんへのご招待</p><x-text class="bd"><p>大きなライブハウスで、ライブを見るきっかけを。宮城で音楽を学ぶみなさんを、このライブにご招待します。</p></x-text><div></div></section>
 
 <style>
+/* 更新シートの「項目」タブから入る文章 */
+.off,.btn[hidden]{display:none!important}.bd{display:block}.bd:empty,.bd[hidden]{display:none}.bd p a{text-underline-offset:5px;overflow-wrap:anywhere}
+.band>.bd{font-size:17px;max-width:38em;margin-top:clamp(28px,4vw,56px)}.band>.bd p{word-break:auto-phrase;font-size:17px;line-height:2.1}.band>.bd p+p,.ln .bd p+p,.sg .bd p+p,.act .bd p+p{margin-top:1.1em}
+.band .bd h3,.xs h3{margin:1.6em 0 .4em;font:500 clamp(19px,1.7vw,25px)/1.6 var(--jp)}.band .bd h3:first-child{margin-top:0}.ln .bd{max-width:32em;margin-top:18px}
+h2.ja{font:500 clamp(30px,4.6vw,60px)/1.35 var(--jp);letter-spacing:.01em;text-wrap:balance}x-act[hidden]{display:none}x-act:not([hidden]){display:block;margin-top:clamp(30px,4vw,48px)}.rep h2+p{margin-top:18px}
 /* 項目ごとの背景画像（更新シートの「背景画像」タブ）。縦に長い項目でも写真が拡大されすぎないよう、画面の大きさのまま止めて見せる */
 .has-bg{position:relative;isolation:isolate;color:var(--ink)}
 .bgpic{position:absolute;inset:0;z-index:-1}.bgpic img{position:sticky;top:0;display:block;width:100%;height:100%;max-height:100vh;max-height:100lvh;object-fit:cover}
-.bgpic::after{content:"";position:absolute;inset:0;background:#0b0b0b9e}.on-light .bgpic::after{background:#ffffffcc}
-.on-dark{--ink:#fff;--sub:#e6e6e6;--line:#ffffff73;--g2:#ffffff2b}.has-bg.on-dark{background:#0b0b0b}
+.bgpic::after{content:"";position:absolute;inset:0;background:#0b0b0b8c}.soft .bgpic::after{background:#0b0b0b6b}.on-light .bgpic::after{background:#ffffffcc}
+.on-dark{--ink:#fff;--sub:#f2f2f2;--line:#ffffff73;--g2:#ffffff2b}.has-bg.on-dark{background:#0b0b0b;text-shadow:0 0 14px #000000b3,0 1px 3px #00000099}.on-dark .btn.red,.on-dark.sp li>*,.on-dark.ps li{text-shadow:none}
 .on-light{--sub:#3d3d3d;--line:#0000004d}.has-bg.on-light{background:#fff}
-.on-dark .btn:not(.red):hover{color:#0b0b0b}.has-bg.sg svg{visibility:hidden}
+.on-dark .btn:not(.red):hover{color:#0b0b0b}.on-dark.ln .btn{background:#fff;color:#0b0b0b;text-shadow:none}.on-dark.ln .btn:hover{background:#0b0b0b;color:#fff}.has-bg.sg svg{visibility:hidden}
 /* 白いカードの中は、背景が暗くてもいつもの色 */
 .has-bg.sp li>*,.has-bg.ps li{--ink:#0b0b0b;--sub:#595959;--line:#cfcfcf;background:#fff;color:#0b0b0b}.on-dark.iv li img{padding:8px;background:#fff}
 .has-bg.ln h2+p{color:var(--sub)}.on-light.ln .btn{border-color:var(--ink);color:var(--ink)}.on-light.ln .btn:hover{background:var(--ink);color:#fff}.on-light.ln :focus-visible{outline-color:var(--ink)}
 </style>
-<section class="band ln"><div><h2>LINE</h2><p>整理番号の登録、優先席のお申し込み、最新のお知らせは、長利和季の公式LINEで受け付けています。</p></div><a class="btn" href="https://lin.ee/6FQPBFk">友だちに追加する</a></section>
+<section class="band ln" id="line" data-sec="LINE"><div><h2>LINE</h2><p>整理番号の登録、優先席のお申し込み、最新のお知らせは、長利和季の公式LINEで受け付けています。</p></div><a class="btn" data-btn href="https://lin.ee/6FQPBFk">友だちに追加する</a></section>
 </main>
 <footer><a href="https://www.instagram.com/osari_kazuki/">Instagram</a><a href="https://x.com/osari_kazuki">X</a><a href="https://youtube.com/@osari_kazuki">YouTube</a><a href="https://www.tiktok.com/@osarikazuki">TikTok</a><button id="again">もう一度幕明け</button>
 <p>デザイン確認用の見本です。お知らせと運営日記の文章は下書きで、協賛・ポスター・ご招待の枠は見本です。最初の画面の映像は2026年のライブです。画質は仮で、波形の絵は映像に差し替えます。<br>© OSARIKAZUKI</p></footer>
@@ -372,18 +376,39 @@ const img=u=>{const g=/^https:\/\/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]i
 const pic=u=>img(u)?`<img src="${img(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:person;
 const person='<svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="42" r="15" fill="#c6c6c6"/><path d="M10 100C10 74 24 63 40 63s30 11 30 37z" fill="#c6c6c6"/></svg>';
 let allShops=false;
+// ---- 項目（更新シートの「項目」タブ）。順番・見出し・文章・ボタンを表のとおりにし、知らない名前の項目は新しく作る。表が読めないときは、下に書いてある内容のまま ----
+// 本文の書き方：1行あけると段落、■で始まる行は小見出し、https://… は押せるリンクになる
+const text=t=>esc(String(t||'').replace(/\r/g,'')).split(/\n\s*\n/).map(g=>g.split(/(?:^|\n)(■[^\n]*)(?:\n|$)/).map(x=>/^■/.test(x)?`<h3>${x.slice(1).trim()}</h3>`:x.trim()?`<p>${x.trim().replace(/\n/g,'<br>').replace(/https?:\/\/[\w\-.~:/?#@!$&'()*+,;=%]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`)}</p>`:'').join('')).join('');
+const JA=/[ぁ-んァ-ヶ一-龠]/,go1=u=>web(u)?u:(/^#[\w-]+$/.test(u||'')?u:''),own=[...document.querySelectorAll('main>[data-sec]')],dflt=new Map(own.map(s=>[s,s.querySelector('[data-btn]')?.getAttribute('href')]));
+const parts=L=>{if(!L?.length)return;let n=0;const main=$('main'),keep=new Set;
+ for(const x of L){let s=[...document.querySelectorAll('main>[data-sec]')].find(e=>e.dataset.sec===x.at);
+  if(!s){s=document.createElement('section');s.className='band xs';s.dataset.sec=x.at;s.innerHTML='<h2></h2><x-text class="bd"></x-text>'}
+  if(!own.includes(s))s.id='add-'+(++n);
+  if(keep.has(s))continue;keep.add(s);s.classList.remove('off');main.append(s);
+  const h=s.querySelector('h2'),lead=h?.nextElementSibling?.matches('p')?h.nextElementSibling:null;
+  if(h){h.textContent=x.title||x.at;h.classList.toggle('ja',JA.test(h.textContent));if(lead){lead.textContent=x.lead;lead.hidden=!x.lead}else if(x.lead){const p=document.createElement('p');p.textContent=x.lead;h.after(p)}}
+  let bd=s.querySelector('.bd');if(!bd&&x.body){bd=document.createElement('x-text');bd.className='bd';const q=h?.nextElementSibling?.matches('p')?h.nextElementSibling:h;q?q.after(bd):s.prepend(bd)}if(bd)bd.innerHTML=text(x.body);
+  let a=s.querySelector('[data-btn]');if(!a&&x.label&&go1(x.url)){a=document.createElement('a');a.className='btn';a.dataset.btn='';const w=document.createElement('x-act');w.append(a);(s.matches('.rep')?s.lastElementChild:s).append(w)}
+  if(a){const u=go1(x.url)||dflt.get(s)||'';a.hidden=!u||(!x.label&&x.at!=='Ticket');if(x.label)a.textContent=x.label;if(u)a.href=u;const w=a.closest('x-act');if(w)w.hidden=a.hidden}}
+ for(const s of document.querySelectorAll('main>[data-sec]'))if(!keep.has(s))own.includes(s)?s.classList.add('off'):s.remove()};
+// メニューと、白・グレーの順番。中身がなくて隠れた項目は、メニューにも出さない
+const LIST={news:'news-all',songs:'songs-all',diary:'diary-all'},gone=s=>!s||s.hidden||s.classList.contains('off');
+const around=L=>{if(!L?.length)return;const of=k=>[...document.querySelectorAll('main>[data-sec]')].find(e=>e.dataset.sec===k);
+ $('header nav').innerHTML=L.filter(x=>x.menu&&!gone(of(x.at))).map(x=>`<a href="#${LIST[of(x.at).id]||of(x.at).id}">${esc(x.title||x.at)}</a>`).join('');
+ let g=true;for(const s of document.querySelectorAll('main>[data-sec]')){if(gone(s))continue;if(s.matches('.has-bg,.ln,.sg')){s.style.background='';g=true}else{g=!g;s.style.background=g?'var(--g1)':'#fff'}}
+ const t=$('#ticket'),u=t.querySelector('[data-btn]').href;document.querySelectorAll('[data-tk]').forEach(a=>a.href=gone(t)?u:'#ticket')};
 // 項目ごとの背景画像。画像が出せないときは、いつもの背景に戻す
-const SEC={'お知らせ':'#news',Reprise:'.rep',Ticket:'#ticket',Songs:'#songs',Members:'#members',Live:'#live',Diary:'#diary','Q&A':'#faq',Sponsors:'#sponsors',Posters:'#posters',Invitation:'#invitation',LINE:'.ln'};
 const wide=(u,w)=>PREVIEW&&/^[\w-]+\.jpg$/.test(u)?u:img(u).replace(/=w1400$/,'=w'+w);
-const backs=L=>{for(const k in SEC){const s=$('main '+SEC[k]),b=(L||[]).find(x=>x.at===k&&wide(x.photo,1)),old=s.querySelector('.bgpic'),sign=b?JSON.stringify(b):'';
+const backs=L=>{for(const s of document.querySelectorAll('main>[data-sec]')){const k=s.dataset.sec,b=(L||[]).find(x=>x.at===k&&wide(x.photo,1)),old=s.querySelector('.bgpic'),sign=b?JSON.stringify(b):'';
  if((old?.dataset.k||'')===sign)continue;
- old?.remove();s.classList.remove('has-bg','on-dark','on-light');if(!b)continue;
+ old?.remove();s.classList.remove('has-bg','on-dark','on-light','soft');if(!b)continue;
  const p=document.createElement('picture'),i=new Image,at={'上':'50% 0','下':'50% 100%','左':'0 50%','右':'100% 50%'}[b.pos]||'50% 50%',m=document.createElement('source');
  p.className='bgpic';p.dataset.k=sign;m.media='(max-width:760px)';m.srcset=wide(b.sp,1200)||wide(b.photo,1200);
- i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.style.objectPosition=at;i.onerror=()=>{p.hidden=true;s.classList.remove('has-bg','on-dark','on-light')};
- p.append(m,i);s.prepend(p);i.src=wide(b.photo,2000);s.classList.add('has-bg',/^明/.test(b.tone)?'on-light':'on-dark')}};
+ i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.style.objectPosition=at;i.onerror=()=>{p.hidden=true;s.classList.remove('has-bg','on-dark','on-light','soft')};
+ p.append(m,i);s.prepend(p);i.src=wide(b.photo,2000);s.classList.add('has-bg',/^明/.test(b.tone)?'on-light':'on-dark');s.classList.toggle('soft',/^少し/.test(b.tone))}};
 const draw=D=>{
- backs(D.backs);
+ parts(D.sections);backs(D.sections?.length?D.sections.filter(x=>x.back).map(x=>({at:x.at,photo:x.photo,sp:x.sp,tone:x.tone,pos:x.pos})):D.backs);
+ if(D.faq)$('#faq>div').innerHTML=fill('#faq',D.faq.map((x,i)=>`<details${i?'':' open'}><summary>${esc(x.q)}</summary>${text(x.a)}${go1(x.url)?`<p><a href="${esc(go1(x.url))}"${web(x.url)?' target="_blank" rel="noopener"':''}>${esc(x.label||'くわしく見る')}</a></p>`:''}</details>`).join(''));
  // それぞれに住所（#diary-20261216 など）をつける
  const key=(list,pre,f)=>{const n={};list.forEach(x=>{const k=pre+(f(x)||'0');n[k]=(n[k]||0)+1;x.id=k+(n[k]>1?'-'+n[k]:'')})},num=t=>String(t||'').replace(/\D/g,'');
  D.news=(D.news||[]).filter(n=>PREVIEW||!n.start||n.start<=today).sort((a,b)=>(a.start||'')<(b.start||'')?1:-1);key(D.news,'news-',n=>num(n.start));
@@ -393,28 +418,28 @@ const draw=D=>{
  $('#news ul').innerHTML=fill('#news',D.news.filter(n=>!n.end||n.end>=today).slice(0,3).map(n=>`<li><small>${esc(n.kind)}${n.start>today?`<br><span class="tag">${md(n.start)}から表示</span>`:''}</small><div><b><a href="#${n.id}">${esc(n.title)}</a></b><p>${esc(n.body)}</p></div><a class="btn" href="${web(n.url)||'#'+n.id}">${esc(web(n.url)&&n.label||'くわしく見る')}</a></li>`).join(''));
  // メンバー：グループごとに
  const M=D.members=D.members||[],g=[...new Set(M.map(m=>m.group))];
- $('#members div').innerHTML=fill('#members',g.map(n=>`<h3>${esc(n)}</h3><ul>${M.map((m,i)=>m.group!==n?'':`<li><button data-m="${i}" aria-haspopup="dialog"><figure>${pic(m.photo)}</figure><b>${esc(m.name)}</b><span>${esc(m.role)}</span></button></li>`).join('')}</ul>`).join(''));
+ $('#members>div').innerHTML=fill('#members',g.map(n=>`<h3>${esc(n)}</h3><ul>${M.map((m,i)=>m.group!==n?'':`<li><button data-m="${i}" aria-haspopup="dialog"><figure>${pic(m.photo)}</figure><b>${esc(m.name)}</b><span>${esc(m.role)}</span></button></li>`).join('')}</ul>`).join(''));
  // ライブ：近い4つと、最後に6/12
  const row=(l,pit)=>`<li><time datetime="${esc(l.date)}">${md(l.date)}<small>${esc(l.week)}</small></time><div><b>${esc(l.name)}</b><span>${esc(l.place)}<br>${esc(l.info)}</span></div><a class="btn${pit?' red':''}" href="${web(l.url)||'https://lin.ee/6FQPBFk'}">${pit?'チケットを買う':web(l.url)?'予約する':'LINEで取り置き'}</a></li>`;
  $('#list').innerHTML=(D.lives||[]).filter(l=>l.date>=today).sort((a,b)=>a.date<b.date?-1:1).slice(0,4).map(l=>row(l)).join('')+row({date:'2027-06-12',week:'土',name:'長利和季 仙台PIT ワンマンライブ “エンターテイナー Reprise”',place:'仙台PIT',info:'17:00開場 18:00開演 前売6,000円 当日6,500円',url:'https://osarikazuki.official.ec/items/167997516'},1);
  // 運営日記：ホームには新しい2つだけ
- $('#diary div').innerHTML=fill('#diary',D.diary.slice(0,2).map(a=>`<article>${img(a.photo)?`<img src="${img(a.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<time datetime="${esc(a.date)}">${a.date.slice(0,4)}.${md(a.date)}</time><h3><a href="#${a.id}">${esc(a.title)}</a></h3><p>${esc(a.body)}</p><a class="go2" href="#${a.id}">続きを読む</a></article>`).join(''));
+ $('#diary>div').innerHTML=fill('#diary',D.diary.slice(0,2).map(a=>`<article>${img(a.photo)?`<img src="${img(a.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<time datetime="${esc(a.date)}">${a.date.slice(0,4)}.${md(a.date)}</time><h3><a href="#${a.id}">${esc(a.title)}</a></h3><p>${esc(a.body)}</p><a class="go2" href="#${a.id}">続きを読む</a></article>`).join(''));
  // ポスター：地域ごとにまとめる。多いときは、ボタンで続きを開く
  const P=D.posters||(PREVIEW?[0,1,2].map(i=>({ph:1,area:i<2?'仙台市青葉区':'仙台市太白区',name:'お店の名前が入ります',kind:'カフェなど',place:'場所が入ります',word:i?'':'ひとことが入ります'})):[]);
  const shop=x=>`<li${x.ph?' class="ph"':''}>${img(x.photo)?`<img src="${img(x.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="this.classList.toggle('wide',this.naturalWidth>this.naturalHeight*2)" onerror="this.remove()">`:''}<div><small>${esc(x.kind)}</small><b>${esc(x.name)}</b><p>${esc(x.place)}${x.place&&x.word?'<br>':''}${esc(x.word)}</p></div>${web(x.url)?`<a href="${web(x.url)}" target="_blank" rel="noopener">お店のページを見る</a>`:''}</li>`;
  const areas=L=>[...new Set(L.map(x=>x.area||'そのほか'))].map(a=>`<h3>${esc(a)}</h3><ul>${L.filter(x=>(x.area||'そのほか')===a).map(shop).join('')}</ul>`).join('');
  const max=innerWidth<=760?5:9,few=P.length>max&&!allShops;
- $('#posters div').innerHTML=fill('#posters',P.length?areas(few?P.slice(0,max):P)+(few?`<div class="act"><button class="btn" id="moreShops">あと${P.length-max}店を見る</button></div>`:''):'');
+ $('#posters>div').innerHTML=fill('#posters',P.length?areas(few?P.slice(0,max):P)+(few?`<div class="act"><button class="btn" id="moreShops">あと${P.length-max}店を見る</button></div>`:''):'');
  if(few)$('#moreShops').onclick=()=>{allShops=true;draw(D)};
  // 招待：合計の数と、お名前を載せてよい招待先だけ
  const V=D.invites||(PREVIEW?{places:0,people:0,list:[{ph:1,kind:'音楽教室など',name:'招待先のお名前が入ります',area:'地域'},{ph:1,kind:'専門学校など',name:'招待先のお名前が入ります',area:'地域'}]}:{}),VL=V.list||[];
- $('#invitation div').innerHTML=fill('#invitation',V.places||VL.length?`<p class="lead">大きなライブハウスで、ライブを見るきっかけを。宮城で音楽を学ぶみなさんを、このライブにご招待します。</p>`
+ $('#invitation>div').innerHTML=fill('#invitation',V.places||VL.length?''
   +(V.places||PREVIEW?`<dl><div><dt>ご招待する学校・教室</dt><dd>${V.places||'–'}<small>か所</small></dd></div>${V.people||PREVIEW?`<div><dt>ご招待する人数</dt><dd>${V.people||'–'}<small>名</small></dd></div>`:''}</dl>`:'')
   +(VL.length?`<h3>ご招待する学校・教室のみなさま</h3><ul>${VL.map(x=>`<li${x.ph?' class="ph"':''}>${img(x.logo)?`<img src="${img(x.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div><small>${[x.kind,x.area].filter(Boolean).map(esc).join('　')}</small><b>${web(x.url)?`<a href="${web(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</b>${x.word?`<p>${esc(x.word)}</p>`:''}</div></li>`).join('')}</ul>`:''):'');
  // 協賛：ロゴと、クラファン支援者のお名前
  const S=D.sponsors||[],fan=S.filter(x=>x.kind==='クラファン支援者'),co=S.filter(x=>x.kind!=='クラファン支援者');
  const logo=x=>{const t=img(x.logo)?`<img src="${img(x.logo)}" alt="${esc(x.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(this.alt)">`:esc(x.name);return`<li class="${x.size==='大'?'big':''}">${web(x.url)?`<a href="${web(x.url)}">${t}</a>`:`<span>${t}</span>`}</li>`};
- $('#sponsors div').innerHTML=fill('#sponsors',co.length||fan.length?(co.length?`<ul>${[...co].sort((a,b)=>(b.size==='大')-(a.size==='大')).map(logo).join('')}</ul>`:'')+(fan.length?`<h3>クラウドファンディングでご支援くださったみなさま</h3><p>${fan.map(x=>esc(x.name)+(x.word?`「${esc(x.word)}」`:'')).join('　')}</p>`:''):PREVIEW?'<ul><li class="big"><span class="ph">ロゴ（大）が入ります</span></li><li class="big"><span class="ph">ロゴ（大）が入ります</span></li>'+'<li><span class="ph">ロゴが入ります</span></li>'.repeat(4)+'</ul>':'');
+ $('#sponsors>div').innerHTML=fill('#sponsors',co.length||fan.length?(co.length?`<ul>${[...co].sort((a,b)=>(b.size==='大')-(a.size==='大')).map(logo).join('')}</ul>`:'')+(fan.length?`<h3>クラウドファンディングでご支援くださったみなさま</h3><p>${fan.map(x=>esc(x.name)+(x.word?`「${esc(x.word)}」`:'')).join('　')}</p>`:''):PREVIEW?'<ul><li class="big"><span class="ph">ロゴ（大）が入ります</span></li><li class="big"><span class="ph">ロゴ（大）が入ります</span></li>'+'<li><span class="ph">ロゴが入ります</span></li>'.repeat(4)+'</ul>':'');
 };
 if(!PREVIEW)DATA={};   // 公開版では、シートで許可された内容だけを出す（下書きは出さない）
 // ---- 一覧ページ（News・Songs・Diary）。1ページの中で、続けて読める ----
@@ -440,7 +465,7 @@ const show=(kind,id)=>{playing=null;const P=PAGES[kind];let L=[...(DATA[kind]||[
  page.innerHTML=`<section class="band pg"><a class="back" href="${P.back}">← ホームに戻る</a><h2 tabindex="-1">${P.h}</h2>${P.p?`<p>${P.p}</p>`:''}
  ${kind==='diary'&&L.length>1?`<div class="order"><button data-o="0" aria-pressed="${!oldest}">新しい順</button><button data-o="1" aria-pressed="${oldest}">はじめから読む</button></div>`:''}
  <div class="two"><details class="toc"${innerWidth>760?' open':''}><summary>目次</summary><ol>${L.map(x=>`<li><a href="#${x.id}">${P.toc?`<time>${P.toc(x)}</time>`:''}${esc(x.name||x.title)}</a></li>`).join('')}</ol></details>
- <div class="feed">${L.length?L.map(x=>`<article id="${x.id}"${x.ph?' class="ph2"':''}>${P.one(x)}</article>`).join(''):'<p>準備中です。</p>'}<div class="act"><a class="btn red" href="#ticket">チケットを見る</a><a class="btn" href="${P.back}">ホームに戻る</a></div></div></div></section>`;
+ <div class="feed">${L.length?L.map(x=>`<article id="${x.id}"${x.ph?' class="ph2"':''}>${P.one(x)}</article>`).join(''):'<p>準備中です。</p>'}<div class="act"><a class="btn red" data-tk href="#ticket">チケットを見る</a><a class="btn" href="${P.back}">ホームに戻る</a></div></div></div></section>`;
  page.dataset.k=kind;const t=id!=='all'&&document.getElementById(kind+'-'+id);t?t.scrollIntoView():scrollTo(0,0)};
 const route=()=>{const m=location.hash.match(/^#(news|songs|diary)-([\w-]+)$/);
  if(m){if(root.classList.contains('closed'))raise(true);const same=!page.hidden&&page.dataset.k===m[1]&&m[2]!=='all';main.hidden=true;page.hidden=false;v.pause();
@@ -479,14 +504,14 @@ $('#members').addEventListener('click',e=>{const b=e.target.closest('[data-m]');
 pop.addEventListener('click',e=>{const n=e.target.closest('[data-n]');if(n)open(cur+ +n.dataset.n);else if(e.target===pop||e.target.closest('.x'))pop.close()});
 pop.addEventListener('keydown',e=>{if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
 if(!PREVIEW)DATA={};   // 公開版では、シートで許可された内容だけを出す（下書きは出さない）
-const paint=()=>{draw(DATA);if(!page.hidden)show(page.dataset.k,(location.hash.match(/-(.+)$/)||[])[1]||'all')};
+const paint=()=>{draw(DATA);around(DATA.sections);if(!page.hidden)show(page.dataset.k,(location.hash.match(/-(.+)$/)||[])[1]||'all')};
 paint();route();
 
 // ==== テスト用の帯。本番のサイトには入れない ====
 {const bar=document.createElement('div');bar.id='test';
 bar.innerHTML=`<style>#test{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:10px;align-items:center;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#fff;color:#111;border-top:1px solid #111;font:400 14px/1.5 var(--jp)}#test span{flex:1;min-width:0}#test button{flex:none;min-height:40px;padding:6px 14px;border:1px solid #111;border-radius:6px;background:#fff;color:#111;font:inherit;cursor:pointer}#test .ng{color:#a30f1b;font-weight:700}@media(max-width:760px){#test i{display:none}}#test i{font-style:normal}</style><span role="status">読んでいます…</span><button>読み直す</button><button>帯を消す</button>`;
 document.body.append(bar);
-const [go,off]=bar.querySelectorAll('button'),msg=bar.querySelector('span'),names={news:'お知らせ',songs:'楽曲',words:'歌詞',members:'メンバー',sponsors:'協賛',diary:'日記',posters:'ポスター',invites:'招待',backs:'背景',lives:'ライブ'};let old='',busy=false;
+const [go,off]=bar.querySelectorAll('button'),msg=bar.querySelector('span'),names={news:'お知らせ',songs:'楽曲',words:'歌詞',members:'メンバー',sponsors:'協賛',diary:'日記',posters:'ポスター',invites:'招待',sections:'項目',faq:'質問',lives:'ライブ'};let old='',busy=false;
 const read=async()=>{if(busy)return;busy=true;try{const x=await(await fetch(SHEET_URL)).json(),s=JSON.stringify(x);if(s!==old){old=s;DATA=x;paint()}
  msg.className='';msg.innerHTML='テスト用　'+new Date().toLocaleTimeString('ja-JP')+'<i>　'+Object.entries(names).map(([k,n])=>n+(x[k]?.places??(x[k]||[]).length)).join('・')+'</i>'}
 catch(e){msg.className='ng';msg.textContent='シートを読めませんでした'}busy=false};
