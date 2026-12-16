@@ -221,12 +221,12 @@ footer button{min-height:44px;padding:0;border:0;background:none;color:inherit;f
 <style>
 .ps{background:var(--g1)}.ps h3,.iv h3{margin:clamp(36px,4vw,56px) 0 14px;font:500 18px/1.6 var(--jp)}
 .ps ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0}
-.ps li{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}.ps li img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.ps li div{flex:1;padding:20px 22px}
+.ps li{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}.ps li img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.ps li img.wide{object-fit:contain;padding:0 12%;border-bottom:1px solid var(--line)}.ps li div{flex:1;padding:20px 22px}
 .ps b{display:block;font-weight:500;font-size:18px;line-height:1.5}.ps small{display:block;margin-bottom:4px;font-size:14px;color:var(--sub)}.ps li p{margin-top:8px;font-size:15px;line-height:1.8;color:var(--sub)}
 .ps li a{display:block;padding:14px 22px;border-top:1px solid var(--line);font-size:15px;text-decoration:none}.ps li a:hover{text-decoration:underline;text-underline-offset:5px}
 .iv .lead{word-break:auto-phrase;max-width:38em;margin-top:clamp(28px,4vw,56px);font-size:17px;line-height:2.1}
 .iv dl{display:flex;flex-wrap:wrap;gap:20px clamp(36px,6vw,90px);margin:36px 0 0;padding:26px 0;border-block:1px solid var(--ink)}.iv dt{font-size:15px;color:var(--sub)}.iv dd{margin:0;font:400 clamp(44px,5.4vw,84px)/1.1 var(--en)}.iv dd small{margin-left:6px;font:400 17px var(--jp)}
-.iv ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5vw;margin:0;padding:0}.iv li{display:flex;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}.iv li img{flex:none;width:84px;height:64px;object-fit:contain}
+.iv ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5vw;margin:0;padding:0}.iv li{display:flex;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}.iv li img{flex:none;width:130px;height:72px;object-fit:contain}
 .iv li b{display:block;font-weight:500;font-size:18px;line-height:1.6}.iv li small{font-size:14px;color:var(--sub)}.iv li p{font-size:15px;line-height:1.8}
 .ps .ph{border-style:dashed;color:var(--sub)}.iv .ph{border-bottom-style:dashed;color:var(--sub)}.ps .act{margin-top:28px}
 @media(max-width:760px){.ps ul,.iv ul{grid-template-columns:minmax(0,1fr)}}
@@ -363,7 +363,7 @@ const draw=D=>{
  $('#diary div').innerHTML=fill('#diary',D.diary.slice(0,2).map(a=>`<article>${img(a.photo)?`<img src="${img(a.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<time datetime="${esc(a.date)}">${a.date.slice(0,4)}.${md(a.date)}</time><h3><a href="#${a.id}">${esc(a.title)}</a></h3><p>${esc(a.body)}</p><a class="go2" href="#${a.id}">続きを読む</a></article>`).join(''));
  // ポスター：地域ごとにまとめる。多いときは、ボタンで続きを開く
  const P=D.posters||(PREVIEW?[0,1,2].map(i=>({ph:1,area:i<2?'仙台市青葉区':'仙台市太白区',name:'お店の名前が入ります',kind:'カフェなど',place:'場所が入ります',word:i?'':'ひとことが入ります'})):[]);
- const shop=x=>`<li${x.ph?' class="ph"':''}>${img(x.photo)?`<img src="${img(x.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div><small>${esc(x.kind)}</small><b>${esc(x.name)}</b><p>${esc(x.place)}${x.place&&x.word?'<br>':''}${esc(x.word)}</p></div>${web(x.url)?`<a href="${web(x.url)}" target="_blank" rel="noopener">お店のページを見る</a>`:''}</li>`;
+ const shop=x=>`<li${x.ph?' class="ph"':''}>${img(x.photo)?`<img src="${img(x.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="this.classList.toggle('wide',this.naturalWidth>this.naturalHeight*2)" onerror="this.remove()">`:''}<div><small>${esc(x.kind)}</small><b>${esc(x.name)}</b><p>${esc(x.place)}${x.place&&x.word?'<br>':''}${esc(x.word)}</p></div>${web(x.url)?`<a href="${web(x.url)}" target="_blank" rel="noopener">お店のページを見る</a>`:''}</li>`;
  const areas=L=>[...new Set(L.map(x=>x.area||'そのほか'))].map(a=>`<h3>${esc(a)}</h3><ul>${L.filter(x=>(x.area||'そのほか')===a).map(shop).join('')}</ul>`).join('');
  const max=innerWidth<=760?5:9,few=P.length>max&&!allShops;
  $('#posters div').innerHTML=fill('#posters',P.length?areas(few?P.slice(0,max):P)+(few?`<div class="act"><button class="btn" id="moreShops">あと${P.length-max}店を見る</button></div>`:''):'');
