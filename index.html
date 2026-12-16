@@ -218,11 +218,26 @@ footer button{min-height:44px;padding:0;border:0;background:none;color:inherit;f
 @media(max-width:760px){.sp ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band sp" id="sponsors"><h2 class="up">Sponsors</h2><p>この公演を応援してくださるみなさま</p><div></div></section>
+<style>
+.ps{background:var(--g1)}.ps h3,.iv h3{margin:clamp(36px,4vw,56px) 0 14px;font:500 18px/1.6 var(--jp)}
+.ps ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0}
+.ps li{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}.ps li img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.ps li div{flex:1;padding:20px 22px}
+.ps b{display:block;font-weight:500;font-size:18px;line-height:1.5}.ps small{display:block;margin-bottom:4px;font-size:14px;color:var(--sub)}.ps li p{margin-top:8px;font-size:15px;line-height:1.8;color:var(--sub)}
+.ps li a{display:block;padding:14px 22px;border-top:1px solid var(--line);font-size:15px;text-decoration:none}.ps li a:hover{text-decoration:underline;text-underline-offset:5px}
+.iv .lead{word-break:auto-phrase;max-width:38em;margin-top:clamp(28px,4vw,56px);font-size:17px;line-height:2.1}
+.iv dl{display:flex;flex-wrap:wrap;gap:20px clamp(36px,6vw,90px);margin:36px 0 0;padding:26px 0;border-block:1px solid var(--ink)}.iv dt{font-size:15px;color:var(--sub)}.iv dd{margin:0;font:400 clamp(44px,5.4vw,84px)/1.1 var(--en)}.iv dd small{margin-left:6px;font:400 17px var(--jp)}
+.iv ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5vw;margin:0;padding:0}.iv li{display:flex;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}.iv li img{flex:none;width:84px;height:64px;object-fit:contain}
+.iv li b{display:block;font-weight:500;font-size:18px;line-height:1.6}.iv li small{font-size:14px;color:var(--sub)}.iv li p{font-size:15px;line-height:1.8}
+.ps .ph{border-style:dashed;color:var(--sub)}.iv .ph{border-bottom-style:dashed;color:var(--sub)}.ps .act{margin-top:28px}
+@media(max-width:760px){.ps ul,.iv ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ps" id="posters"><h2 class="up">Posters</h2><p>ポスターを貼ってくださっているお店</p><div></div></section>
+<section class="band iv" id="invitation"><h2 class="up">Invitation</h2><p>音楽を学ぶみなさんへのご招待</p><div></div></section>
 
 <section class="band ln"><div><h2>LINE</h2><p>整理番号の登録、優先席のお申し込み、最新のお知らせは、長利和季の公式LINEで受け付けています。</p></div><a class="btn" href="https://lin.ee/6FQPBFk">友だちに追加する</a></section>
 </main>
 <footer><a href="https://www.instagram.com/osari_kazuki/">Instagram</a><a href="https://x.com/osari_kazuki">X</a><a href="https://youtube.com/@osari_kazuki">YouTube</a><a href="https://www.tiktok.com/@osarikazuki">TikTok</a><button id="again">もう一度幕明け</button>
-<p>デザイン確認用の見本です。お知らせと運営日記の文章は下書きで、協賛の枠は見本です。最初の画面の映像は2026年のライブです。画質は仮で、波形の絵は映像に差し替えます。<br>© OSARIKAZUKI</p></footer>
+<p>デザイン確認用の見本です。お知らせと運営日記の文章は下書きで、協賛・ポスター・ご招待の枠は見本です。最初の画面の映像は2026年のライブです。画質は仮で、波形の絵は映像に差し替えます。<br>© OSARIKAZUKI</p></footer>
 </div>
 
 <script>
@@ -329,6 +344,7 @@ const fill=(id,html)=>{$(id).hidden=!html;const a=$(`header a[data-s="${id}"]`);
 const img=u=>{const g=/^https:\/\/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/.exec(u||'')||/^https:\/\/lh3\.googleusercontent\.com\/d\/([\w-]{20,})$/.exec(u||'');return g?`https://lh3.googleusercontent.com/d/${g[1]}=w1400`:web(u)};
 const pic=u=>img(u)?`<img src="${img(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:person;
 const person='<svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="42" r="15" fill="#c6c6c6"/><path d="M10 100C10 74 24 63 40 63s30 11 30 37z" fill="#c6c6c6"/></svg>';
+let allShops=false;
 const draw=D=>{
  // それぞれに住所（#diary-20261216 など）をつける
  const key=(list,pre,f)=>{const n={};list.forEach(x=>{const k=pre+(f(x)||'0');n[k]=(n[k]||0)+1;x.id=k+(n[k]>1?'-'+n[k]:'')})},num=t=>String(t||'').replace(/\D/g,'');
@@ -345,6 +361,18 @@ const draw=D=>{
  $('#list').innerHTML=(D.lives||[]).filter(l=>l.date>=today).sort((a,b)=>a.date<b.date?-1:1).slice(0,4).map(l=>row(l)).join('')+row({date:'2027-06-12',week:'土',name:'長利和季 仙台PIT ワンマンライブ “エンターテイナー Reprise”',place:'仙台PIT',info:'前売6,000円 当日6,500円',url:'https://osarikazuki.official.ec/items/167997516'},1);
  // 運営日記：ホームには新しい2つだけ
  $('#diary div').innerHTML=fill('#diary',D.diary.slice(0,2).map(a=>`<article>${img(a.photo)?`<img src="${img(a.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<time datetime="${esc(a.date)}">${a.date.slice(0,4)}.${md(a.date)}</time><h3><a href="#${a.id}">${esc(a.title)}</a></h3><p>${esc(a.body)}</p><a class="go2" href="#${a.id}">続きを読む</a></article>`).join(''));
+ // ポスター：地域ごとにまとめる。多いときは、ボタンで続きを開く
+ const P=D.posters||(PREVIEW?[0,1,2].map(i=>({ph:1,area:i<2?'仙台市青葉区':'仙台市太白区',name:'お店の名前が入ります',kind:'カフェなど',place:'場所が入ります',word:i?'':'ひとことが入ります'})):[]);
+ const shop=x=>`<li${x.ph?' class="ph"':''}>${img(x.photo)?`<img src="${img(x.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div><small>${esc(x.kind)}</small><b>${esc(x.name)}</b><p>${esc(x.place)}${x.place&&x.word?'<br>':''}${esc(x.word)}</p></div>${web(x.url)?`<a href="${web(x.url)}" target="_blank" rel="noopener">お店のページを見る</a>`:''}</li>`;
+ const areas=L=>[...new Set(L.map(x=>x.area||'そのほか'))].map(a=>`<h3>${esc(a)}</h3><ul>${L.filter(x=>(x.area||'そのほか')===a).map(shop).join('')}</ul>`).join('');
+ const max=innerWidth<=760?5:9,few=P.length>max&&!allShops;
+ $('#posters div').innerHTML=fill('#posters',P.length?areas(few?P.slice(0,max):P)+(few?`<div class="act"><button class="btn" id="moreShops">あと${P.length-max}店を見る</button></div>`:''):'');
+ if(few)$('#moreShops').onclick=()=>{allShops=true;draw(D)};
+ // 招待：合計の数と、お名前を載せてよい招待先だけ
+ const V=D.invites||(PREVIEW?{places:0,people:0,list:[{ph:1,kind:'音楽教室など',name:'招待先のお名前が入ります',area:'地域'},{ph:1,kind:'専門学校など',name:'招待先のお名前が入ります',area:'地域'}]}:{}),VL=V.list||[];
+ $('#invitation div').innerHTML=fill('#invitation',V.places||VL.length?`<p class="lead">大きなライブハウスで、ライブを見るきっかけを。宮城で音楽を学ぶみなさんを、このライブにご招待します。</p>`
+  +(V.places||PREVIEW?`<dl><div><dt>ご招待する学校・教室</dt><dd>${V.places||'–'}<small>か所</small></dd></div>${V.people||PREVIEW?`<div><dt>ご招待する人数</dt><dd>${V.people||'–'}<small>名</small></dd></div>`:''}</dl>`:'')
+  +(VL.length?`<h3>ご招待する学校・教室のみなさま</h3><ul>${VL.map(x=>`<li${x.ph?' class="ph"':''}>${img(x.logo)?`<img src="${img(x.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div><small>${[x.kind,x.area].filter(Boolean).map(esc).join('　')}</small><b>${web(x.url)?`<a href="${web(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</b>${x.word?`<p>${esc(x.word)}</p>`:''}</div></li>`).join('')}</ul>`:''):'');
  // 協賛：ロゴと、クラファン支援者のお名前
  const S=D.sponsors||[],fan=S.filter(x=>x.kind==='クラファン支援者'),co=S.filter(x=>x.kind!=='クラファン支援者');
  const logo=x=>{const t=img(x.logo)?`<img src="${img(x.logo)}" alt="${esc(x.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(this.alt)">`:esc(x.name);return`<li class="${x.size==='大'?'big':''}">${web(x.url)?`<a href="${web(x.url)}">${t}</a>`:`<span>${t}</span>`}</li>`};
@@ -409,9 +437,9 @@ paint();route();
 {const bar=document.createElement('div');bar.id='test';
 bar.innerHTML=`<style>#test{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:10px;align-items:center;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#fff;color:#111;border-top:1px solid #111;font:400 14px/1.5 var(--jp)}#test span{flex:1;min-width:0}#test button{flex:none;min-height:40px;padding:6px 14px;border:1px solid #111;border-radius:6px;background:#fff;color:#111;font:inherit;cursor:pointer}#test .ng{color:#a30f1b;font-weight:700}@media(max-width:760px){#test i{display:none}}#test i{font-style:normal}</style><span role="status">読んでいます…</span><button>読み直す</button><button>帯を消す</button>`;
 document.body.append(bar);
-const [go,off]=bar.querySelectorAll('button'),msg=bar.querySelector('span'),names={news:'お知らせ',songs:'楽曲',words:'歌詞',members:'メンバー',sponsors:'協賛',diary:'日記',lives:'ライブ'};let old='',busy=false;
+const [go,off]=bar.querySelectorAll('button'),msg=bar.querySelector('span'),names={news:'お知らせ',songs:'楽曲',words:'歌詞',members:'メンバー',sponsors:'協賛',diary:'日記',posters:'ポスター',invites:'招待',lives:'ライブ'};let old='',busy=false;
 const read=async()=>{if(busy)return;busy=true;try{const x=await(await fetch(SHEET_URL)).json(),s=JSON.stringify(x);if(s!==old){old=s;DATA=x;paint()}
- msg.className='';msg.innerHTML='テスト用　'+new Date().toLocaleTimeString('ja-JP')+'<i>　'+Object.entries(names).map(([k,n])=>n+(x[k]||[]).length).join('・')+'</i>'}
+ msg.className='';msg.innerHTML='テスト用　'+new Date().toLocaleTimeString('ja-JP')+'<i>　'+Object.entries(names).map(([k,n])=>n+(x[k]?.places??(x[k]||[]).length)).join('・')+'</i>'}
 catch(e){msg.className='ng';msg.textContent='シートを読めませんでした'}busy=false};
 go.onclick=()=>{msg.textContent='読んでいます…';read()};off.onclick=()=>bar.remove();read();setInterval(()=>{if(!document.hidden)read()},15000)}
 // ---- 仮の絵：ステージから見た客席 ----
