@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja" class="closed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>【テスト用】エンターテイナー Reprise 特設サイト見本</title>
+<meta name="claude:search" content="長利和季 仙台PITワンマンライブ「エンターテイナー Reprise」の特設サイトの見本。赤い舞台幕のボタンを押すと幕が開き、白・黒・グレーに細い英字見出しの公演サイトが現れる。チケット、楽曲、ライブ日程、よくある質問を見られる。ホームのデザイン確認用。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Zen+Kaku+Gothic+New:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap">
+<style>
+/* 赤は「幕」と「チケットのボタン」だけ。ほかは白・黒・グレー */
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b0b;--sub:#595959;--g1:#f5f5f5;--g2:#ebebeb;--line:#cfcfcf;--red:#a5101c;
+--en:"Helvetica Neue",Inter,Helvetica,Arial,sans-serif;--min:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--jp:"Helvetica Neue",Inter,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}html.closed{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/2 var(--jp);overflow-x:clip}
+a{color:inherit}p{margin:0;text-wrap:pretty}
+h2{margin:0;font:400 clamp(44px,8vw,104px)/1 var(--en);letter-spacing:-.025em}
+h2+p{margin-top:14px;font-size:15px;line-height:1.6;color:var(--sub)}
+.band{padding:clamp(64px,10vw,150px) max(5vw,20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 34px;border:1px solid var(--ink);border-radius:54px;background:none;color:var(--ink);font:500 16px/1.4 var(--jp);text-decoration:none;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--ink);color:#fff}.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.red:hover{background:#7d0a14}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@supports(animation-timeline:view()){.up{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#curtain{position:fixed;inset:0;z-index:50;overflow:hidden;visibility:visible;transition:visibility 0s 4.6s;color:#fff;background:#24030a}
+html:not(.closed) #curtain{background:none}
+#cloth{position:absolute;inset:0;width:100%;height:100%;display:none}.gl #cloth{display:block}.gl .half,.gl .top{display:none}
+.half{position:absolute;top:0;bottom:-46px;width:54%;display:flex;transition:transform 2.8s cubic-bezier(.7,0,.25,1)}
+.half.l{left:-3%;transform-origin:0 0}.half.r{right:-3%;transform-origin:100% 0}
+.half i{flex:1;margin:0 -3px;border-radius:0 0 50% 50%/0 0 22px 22px;transform-origin:50% 0;background:linear-gradient(90deg,#3d0409,#7f0b15 22%,#b81a27 46%,#9a101c 60%,#560610 86%,#35030a);animation:sway 5.5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-.55deg) scaleY(.994)}to{transform:skewX(.55deg) scaleY(1)}}
+.half::after{content:"";position:absolute;inset:0;background:linear-gradient(#1d0205b0,#1d020500 34%,#1d020500 62%,#1d020599)}
+.top{position:absolute;inset:0 0 auto;height:15vh;min-height:88px;display:flex;transition:transform 2.2s .5s cubic-bezier(.6,0,.3,1)}
+.top b{flex:1;margin:0 -1px;border-radius:0 0 50% 50%/0 0 62% 62%;background:radial-gradient(120% 100% at 50% 0,#8d0d18 30%,#5c0710 70%,#3a040a);border-bottom:5px solid #c79a54}
+.call{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:12vh 20px 0;text-align:center;transition:opacity .5s}
+.call strong,.call span{text-shadow:0 2px 18px #1a0004,0 1px 4px #1a0004}.call strong{font:600 clamp(20px,6.6vw,56px)/1.4 var(--min);letter-spacing:.05em}
+.call span{font:500 clamp(17px,1.6vw,21px)/1.4 var(--min);letter-spacing:.05em}
+.call em{display:block;margin:0 -.16em .4em 0;font-style:normal;font-size:clamp(16px,.54em + 3px,32px);letter-spacing:.16em;white-space:nowrap}
+/* 題名と日付だけ、ほんの少し斜めに（数字を大きくすると傾きが強くなる） */
+.call strong,.call span:not(#note){transform:skewX(-7deg)}
+.call button{color:#fff;font-family:var(--min);cursor:pointer}
+#open{min-height:66px;padding:0 50px;border:1px solid #fff;border-radius:66px;background:#1d0205b0;font-size:21px;font-weight:600;letter-spacing:.08em;transition:.3s}
+#open:hover{background:#fff;color:var(--red)}
+.go{display:grid;justify-items:center;gap:12px}.sub{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-top:-6px}
+#quiet{min-height:44px;padding:0 14px;border:0;background:none;font-size:15px;text-decoration:underline;text-underline-offset:5px}
+#curtain :focus-visible{outline-color:#fff}
+html:not(.closed) #curtain{visibility:hidden}
+html:not(.closed) .half.l{transform:translateX(-102%) scaleX(.5)}html:not(.closed) .half.r{transform:translateX(102%) scaleX(.5)}
+html:not(.closed) .top{transform:translateY(-105%)}html:not(.closed) .call{opacity:0;transition-duration:.4s}
+html.fast #curtain,html.fast #curtain *{transition:none}
+</style>
+<div id="curtain">
+  <canvas id="cloth" aria-hidden="true"></canvas>
+  <div class="half l" aria-hidden="true"></div><div class="half r" aria-hidden="true"></div>
+  <div class="top" aria-hidden="true"></div>
+  <div class="call">
+    <strong><em>長利和季 ワンマンライブ</em>エンターテイナー Reprise</strong><span>2027.6.12 Sat. Sendai PIT</span>
+    <div class="go"><button id="open">幕明けする</button><span id="note">※音楽が流れます</span></div>
+    <div class="sub"><button id="quiet">音を流さずに幕明けする</button></div>
+  </div>
+</div>
+
+<div id="site">
+<style>
+header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:clamp(14px,3vw,40px);height:68px;padding:0 max(5vw,20px);background:#fff}
+header>a:first-child{margin-right:auto;font:400 18px/1 var(--jp);text-decoration:none;white-space:nowrap}
+header nav{display:flex;gap:clamp(14px,2.6vw,36px)}header nav a{padding:12px 0;font:400 15px/1.2 var(--en);text-decoration:none}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+header .btn{min-height:44px;padding:0 22px;font-size:15px}
+/* 最初の画面：背景は動画（hero.mp4）。動画がないときは絵 */
+.hero{position:relative;display:flex;align-items:flex-end;min-height:calc(100svh - 68px);overflow:hidden;background:#0b0b0b;color:#fff}
+.hero svg,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero video{object-position:86% 50%}
+.hero svg,.novid .hero video{display:none}.novid .hero svg{display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0007 34%,#0000 72%),linear-gradient(90deg,#0009,#0000 62%)}
+.hero div{position:relative;z-index:1;flex:1;padding:40px 20px clamp(40px,6vw,84px) max(5vw,20px)}
+.hero nav{position:absolute;z-index:2;right:max(5vw,20px);top:20px;display:flex;gap:10px}.novid .hero nav,.novid #note,.novid #quiet{display:none}
+.hero nav button{min-height:44px;padding:0 18px;border:1px solid #fff;border-radius:44px;background:#0007;color:#fff;font:400 14px var(--jp);cursor:pointer}.hero :focus-visible{outline-color:#fff}
+@media(min-aspect-ratio:1/1){.hero.tall video{inset:0 max(5vw,20px) 0 auto;width:auto}.hero.tall nav{top:auto;bottom:clamp(40px,6vw,84px);right:auto;left:max(42vw,400px)}}
+/* 歌詞のテロップ。ふわっと出て、ふわっと消える */
+#words{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#words a{position:absolute;max-width:46vw;padding:8px 12px;color:#fff;font:500 clamp(18px,2vw,31px)/1.55 var(--min);letter-spacing:.06em;white-space:pre;text-decoration:none;text-shadow:0 1px 3px #000c,0 2px 22px #000c;pointer-events:auto;animation:word 8s ease-in-out both}
+#words a small{display:block;margin-top:2px;font:400 14px/1.6 var(--jp);letter-spacing:.02em;opacity:.9}#words a:hover small{text-decoration:underline;text-underline-offset:5px}
+@keyframes word{0%{opacity:0;transform:translateY(16px);filter:blur(5px)}18%{opacity:1;transform:none;filter:none}78%{opacity:1;transform:translateY(-5px);filter:none}100%{opacity:0;transform:translateY(-16px);filter:blur(5px)}}
+#words a.wrap{white-space:pre-line;word-break:auto-phrase;text-wrap:balance}
+@media(max-width:760px){#words a{max-width:94vw;padding:8px 10px}}
+.hero small{display:block;font:300 clamp(19px,1.9vw,28px)/1.5 var(--en)}
+h1{margin:14px 0 22px;font:500 clamp(36px,5.2vw,84px)/1.22 var(--jp);letter-spacing:-.02em}h1 span{display:block;white-space:nowrap}
+.hero p{margin-bottom:34px;font-size:clamp(16px,1.35vw,20px)}
+.call #note{font-size:15px}
+html:not(.closed):not(.fast) .hero div>*{animation:up 1.1s 2.5s ease both}html:not(.closed):not(.fast) .hero div>:nth-child(n+3){animation-delay:2.9s}
+@media(max-width:760px){header{flex-wrap:wrap;gap:0;height:auto;padding-top:10px}header nav{order:3;width:100%;gap:0;justify-content:space-between;overflow-x:auto;scrollbar-width:none}header nav a{flex:none;padding:14px 3px;font-size:14.5px}.hero{min-height:calc(100svh - 102px)}html{scroll-padding-top:116px}}
+</style>
+<header><a href="#home">長利和季</a><nav aria-label="メニュー"><a href="#news-all" data-s="#news">News</a><a href="#songs-all">Songs</a><a href="#members" data-s="#members">Members</a><a href="#live">Live</a><a href="#diary-all" data-s="#diary">Diary</a><a href="#faq">Q&amp;A</a></nav><a class="btn red" href="#ticket">チケット</a></header>
+<style>
+.more{display:flex;justify-content:flex-end;margin-top:34px}
+.pg{padding-top:clamp(36px,5vw,72px)}.pg .back{display:inline-block;margin-bottom:28px;padding:10px 0;font-size:16px}
+.pg h2+p{font-size:16px}.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:40px 6vw;margin-top:clamp(36px,5vw,72px);align-items:start}
+.toc{position:sticky;top:96px;border-top:1px solid var(--ink)}.toc summary{padding:14px 0;font-weight:500;cursor:pointer}.toc ol{list-style:none;margin:0;padding:0 0 10px;max-height:60vh;overflow-y:auto}
+.toc a{display:block;padding:9px 0;font-size:15px;line-height:1.6;text-decoration:none}.toc a:hover{text-decoration:underline;text-underline-offset:5px}.toc time{display:block;font:400 14px/1.4 var(--en);color:var(--sub)}
+.order{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.order button{min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:44px;background:none;color:var(--ink);font:400 15px var(--jp);cursor:pointer}.order [aria-pressed=true]{background:var(--ink);color:#fff}
+.feed article{padding:28px 0 clamp(56px,7vw,96px);border-top:1px solid var(--ink);scroll-margin-top:84px}.feed time,.feed .k{display:block;font:300 22px/1.5 var(--en)}.feed .k{font:400 15px/1.8 var(--jp);color:var(--sub)}
+.feed h3{margin:6px 0 20px;font:500 clamp(21px,2.8vw,42px)/1.5 var(--jp);line-break:strict;word-break:auto-phrase}.feed p{max-width:38em;white-space:pre-line;font-size:17px;line-height:2.1}.feed img{display:block;width:100%;margin:0 0 26px}.feed small{display:block;margin-top:20px;font-size:15px;color:var(--sub)}
+.feed .act{margin-top:28px}.feed blockquote{max-width:36em;margin:32px 0 0;padding:24px 28px;background:var(--g1)}.feed blockquote b{display:block;margin-bottom:6px;font-weight:500;font-size:15px}
+.ph2{color:var(--sub)}.ph2 h3{font-size:24px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.toc{position:static}.feed article{scroll-margin-top:124px}}
+dialog{width:min(940px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:0;border:0;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#000c}
+dialog[open]{animation:up .45s ease}.pop{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:0 36px;padding:34px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}.pics>*{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--g2)}
+.pop h3{margin:0 50px 4px 0;font:500 30px/1.4 var(--jp)}.pop .r{font-size:15px;line-height:1.7;color:var(--sub)}.pop .w{margin-top:18px;font-weight:500;font-size:17px;line-height:1.8}.pop .b{margin-top:14px;white-space:pre-line}
+.sns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.sns .btn{min-height:46px;padding:0 20px;font:400 15px var(--en)}.sns span.btn{border-style:dashed;color:var(--sub);cursor:default;pointer-events:none}
+.x{position:sticky;top:10px;z-index:2;float:right;margin:10px 10px -58px 0;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--ink);font:300 34px/1 var(--en);cursor:pointer}
+.nx{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}.nx button{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:400 15px var(--jp);cursor:pointer}
+@media(max-width:760px){.pop{grid-template-columns:minmax(0,1fr);gap:22px;padding:66px 18px 20px}.pop h3{font-size:26px}.x{margin-bottom:-58px}}
+</style>
+<dialog id="pop" aria-labelledby="popn"></dialog>
+<div id="page" hidden></div>
+<main>
+<section class="hero" id="home">
+  <video id="bg" playsinline muted preload="auto" aria-hidden="true"></video>
+  <div><small>2027.6.12 Sat.<br>Sendai PIT</small><h1><span>エンターテイナー</span><span>Reprise</span></h1><p>ありふれた夢を、もっと大きな声で。</p><a class="btn red" href="#ticket">チケットを見る</a></div>
+  <svg id="kv" viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ステージの鍵盤とマイクの向こうに、手をあげるお客さんが広がる絵"></svg>
+  <div id="words" aria-hidden="true"></div>
+  <nav aria-label="背景の動画"><button id="snd">音を出す</button><button id="stp">止める</button></nav>
+</section>
+
+<style>
+.nw{padding-block:clamp(20px,3vw,40px)}.nw ul{list-style:none;margin:0;padding:0}
+.nw li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr) 172px;gap:8px 3vw;align-items:center;padding:24px 0}.nw li+li{border-top:1px solid var(--line)}
+.nw small{font-size:15px;color:var(--sub)}.nw b{display:block;font-weight:500;font-size:clamp(18px,1.6vw,23px);line-height:1.6}.nw b a,.di h3 a{text-decoration:none}.nw b a:hover,.di h3 a:hover{text-decoration:underline;text-underline-offset:6px}.nw p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.9;color:var(--sub)}.nw .btn{min-height:46px;padding:0 18px;font-size:15px}
+.tag{display:inline-block;margin-top:6px;padding:2px 10px;border:1px dashed var(--sub);font-size:14px;line-height:1.6;color:var(--sub)}
+@media(max-width:760px){.nw li{grid-template-columns:minmax(0,1fr)}.nw .btn{justify-self:start;margin-top:6px}}
+</style>
+<section class="band nw" id="news" aria-label="お知らせ"><ul></ul><div class="more"><a class="btn" href="#news-all">お知らせの一覧</a></div></section>
+
+<style>
+.rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 6vw;background:var(--g1)}
+.rep div p{max-width:34em;font-size:clamp(16px,1.3vw,19px);line-height:2.1}.rep div p+p{margin-top:1.6em}
+@media(max-width:760px){.rep{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band rep"><h2 class="up">Reprise</h2><div class="up">
+<p>Reprise（リプライズ）は舞台用語で、同じ演目を違う形でもう一度上演すること。</p>
+<p>ここで言う「同じ演目」とは、みんなで歌う『エンターテイナー』。2026年にもらった声援へのお返しに、もっと大きな声で歌いたくなるライブを届けます。</p></div></section>
+
+<style>
+.tk dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(36px,5vw,72px) 0 40px;border-top:1px solid var(--ink)}
+.tk dl div{padding:22px 16px 30px 0}.tk dt{font-size:15px}.tk dd{margin:0;font:400 clamp(34px,5.4vw,80px)/1.15 var(--en);letter-spacing:-.03em}.tk dd small{font:400 16px var(--jp);letter-spacing:0}
+.tk .place{font:400 clamp(20px,2vw,28px)/1.6 var(--jp)}
+.act{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center}.act p{font-size:15px;line-height:1.8;color:var(--sub)}
+@media(max-width:760px){.tk dl{grid-template-columns:repeat(2,minmax(0,1fr))}.tk dl div:last-child{grid-column:1/-1;border-top:1px solid var(--line)}}
+</style>
+<section class="band tk" id="ticket"><h2 class="up">Ticket</h2><p>チケット</p>
+<dl><div><dt>前売</dt><dd>6,000<small> 円</small></dd></div><div><dt>当日</dt><dd>6,500<small> 円</small></dd></div><div><dt>会場</dt><dd class="place">仙台PIT<br>長町駅から徒歩5〜6分</dd></div></dl>
+<div class="act"><a class="btn red" href="https://osarikazuki.official.ec/items/167997516">チケットを買う（BASE）</a><p>入場時に、別途ドリンク代が必要です。<br>整理番号順にご入場いただきます。</p></div></section>
+
+<style>
+.sg{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:var(--g2)}.sg>div{padding:clamp(56px,8vw,120px) max(5vw,20px)}
+.sg h3{margin:clamp(34px,5vw,70px) 0 14px;font:500 clamp(24px,2.5vw,38px)/1.5 var(--jp)}.sg .btn{margin-top:34px}
+.sg svg{display:block;width:100%;height:100%;min-height:340px;background:#0b0b0b}
+@media(max-width:760px){.sg{grid-template-columns:minmax(0,1fr)}.sg svg{height:56vw;min-height:230px}}
+</style>
+<section class="sg" id="songs"><div><h2 class="up">Songs</h2><p>楽曲紹介</p><h3>エンターテイナー</h3><p>ライブの最初に歌う、約30秒の曲。当日は、会場のみんなで歌います。歌えるようになってから来ると、もっと楽しいです。</p><a class="btn" href="#songs-all">曲の紹介をぜんぶ見る</a></div>
+<svg id="wave" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="映像が入る場所。仮の絵として音の波形"></svg></section>
+
+<style>
+.mb ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3.6vw,52px) clamp(14px,2vw,28px);margin:clamp(36px,5vw,72px) 0 0;padding:0}
+.mb figure{margin:0 0 14px;aspect-ratio:4/5;background:var(--g2);overflow:hidden}.mb figure svg,.mb figure img{display:block;width:100%;height:100%;object-fit:cover}
+.mb button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.mb button figure>*{transition:transform .6s}.mb button:hover figure>*{transform:scale(1.04)}.mb b{display:block;font-weight:500;font-size:18px;line-height:1.5}.mb span{display:block;font-size:15px;line-height:1.7;color:var(--sub)}.mb li p{margin-top:8px;font-size:15px;line-height:1.8}.mb li a{display:inline-block;padding:8px 0;font:400 15px/1.5 var(--en)}
+.mb h3{margin:clamp(54px,7vw,100px) 0 0;padding-top:20px;border-top:1px solid var(--ink);font:500 clamp(20px,2vw,28px)/1.5 var(--jp)}.mb h3+ul{margin-top:28px}
+@media(max-width:760px){.mb ul{grid-template-columns:repeat(2,minmax(0,1fr))}.mb b{font-size:17px}}
+</style>
+<section class="band mb" id="members"><h2 class="up">Members</h2><p>いっしょに舞台をつくる人たち。写真を押すと、紹介が見られます</p><div></div></section>
+
+<style>
+.lv ul{list-style:none;margin:clamp(36px,5vw,72px) 0 0;padding:0;border-top:1px solid var(--ink)}
+.lv li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr) 172px;gap:6px 3vw;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.lv time{font:400 clamp(34px,4vw,60px)/1 var(--en);letter-spacing:-.03em}.lv time small{margin-left:8px;font:400 15px var(--jp);letter-spacing:0}
+.lv b{display:block;font-weight:500;font-size:17px;line-height:1.65}.lv span{font-size:15px;line-height:1.8;color:var(--sub)}
+.lv .btn{min-height:46px;padding:0 18px;font-size:15px}
+@media(max-width:760px){.lv li{grid-template-columns:minmax(0,1fr)}.lv .btn{justify-self:start;margin-top:8px}}
+</style>
+<section class="band lv" id="live" style="background:var(--g1)"><h2 class="up">Live</h2><p>次に会えるライブ</p><ul id="list"></ul></section>
+
+<style>
+.di>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px) 5vw;margin-top:clamp(36px,5vw,72px)}
+.di article{border-top:1px solid var(--ink);padding-top:18px}.di article img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:18px}
+.di time{font:300 22px/1.4 var(--en)}.di h3{margin:6px 0 12px;font:500 clamp(19px,1.7vw,25px)/1.6 var(--jp)}.di article p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.di .go2{display:inline-block;padding:10px 0;font-size:15px}.di small{display:block;margin-top:12px;font-size:15px;color:var(--sub)}
+@media(max-width:760px){.di>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band di" id="diary"><h2 class="up">Diary</h2><p>運営日記。ワンマンライブができるまで</p><div></div><section class="more"><a class="btn" href="#diary-all">日記を続けて読む</a></section></section>
+
+<style>
+.qa{background:var(--g1)}.qa>div{margin-top:clamp(36px,5vw,72px);border-top:1px solid var(--ink)}
+.qa details{border-bottom:1px solid var(--line)}.qa summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:500;font-size:17px;line-height:1.7;cursor:pointer;list-style:none}.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font:300 30px/1 var(--en)}.qa [open] summary::after{content:"–"}.qa details p{max-width:44em;padding:0 40px 28px 0}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px;align-items:end;background:#0b0b0b;color:#fff}.ln h2+p{color:#c9c9c9;max-width:32em;font-size:16px;line-height:2}.ln .btn{border-color:#fff;color:#fff}.ln .btn:hover{background:#fff;color:#0b0b0b}.ln :focus-visible{outline-color:#fff}
+footer{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;padding:36px max(5vw,20px) 44px;font-size:15px}footer a{padding:8px 0;font-family:var(--en);text-decoration:none}footer a:hover{text-decoration:underline}
+footer button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:400 15px var(--jp);text-decoration:underline;text-underline-offset:5px;cursor:pointer}footer p{flex-basis:100%;font-size:14px;line-height:1.8;color:var(--sub)}
+@media(max-width:760px){.ln{grid-template-columns:minmax(0,1fr)}.ln .btn{justify-self:start}}
+</style>
+<section class="band qa" id="faq"><h2 class="up">Q&amp;A</h2><p>よくある質問</p><div>
+<details open><summary>椅子の席はありますか？</summary><p>スタンディングでの開催を予定しています。ご高齢の方や、体調に配慮が必要な方には優先席があります。チケットをお持ちの方なら無料で、公式LINEから先着50名までお申し込みいただけます。販売状況により、座席を設ける場合があります。</p></details>
+<details><summary>チケットをなくしてしまったら？</summary><p>公式LINEから整理番号を登録しておくと、なくしたときも当日の受付で確認してご入場いただけます。チケットが届いたら、早めの登録がおすすめです。</p></details>
+<details><summary>遠くに住んでいても買えますか？</summary><p>はい。BASEでご購入いただいたチケットは、5月29日までのご注文分を郵送します（送料はお客さまのご負担です）。5月30日以降のご注文分は、当日に会場でお渡しします。</p></details>
+</div></section>
+<style>
+.sp ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:clamp(36px,5vw,72px) 0 0;padding:0}.sp li.big{grid-column:span 2}
+.sp li>*{display:grid;place-items:center;height:120px;padding:16px;border:1px solid var(--line);text-align:center;font-size:16px;line-height:1.6;text-decoration:none}.sp li.big>*{height:170px;font-size:20px}.sp li img{max-width:100%;max-height:100%}
+.sp .ph{border-style:dashed;color:var(--sub);font-size:15px!important}.sp h3{margin:56px 0 12px;font:500 18px/1.6 var(--jp)}
+@media(max-width:760px){.sp ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band sp" id="sponsors"><h2 class="up">Sponsors</h2><p>この公演を応援してくださるみなさま</p><div></div></section>
+
+<section class="band ln"><div><h2>LINE</h2><p>整理番号の登録、優先席のお申し込み、最新のお知らせは、長利和季の公式LINEで受け付けています。</p></div><a class="btn" href="https://lin.ee/6FQPBFk">友だちに追加する</a></section>
+</main>
+<footer><a href="https://www.instagram.com/osari_kazuki/">Instagram</a><a href="https://x.com/osari_kazuki">X</a><a href="https://youtube.com/@osari_kazuki">YouTube</a><a href="https://www.tiktok.com/@osarikazuki">TikTok</a><button id="again">もう一度幕明け</button>
+<p>デザイン確認用の見本です。お知らせと運営日記の文章は下書きで、協賛の枠は見本です。最初の画面の映像は2026年のライブです。画質は仮で、波形の絵は映像に差し替えます。<br>© OSARIKAZUKI</p></footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),root=document.documentElement,site=$('#site');
+// ---- 幕 ----
+document.querySelectorAll('.half').forEach((h,s)=>h.innerHTML=Array.from({length:9},(_,i)=>`<i style="animation-delay:${-((i+s*4)*.7).toFixed(1)}s"></i>`).join(''));
+$('.top').innerHTML='<b></b>'.repeat(innerWidth<700?4:8);
+site.inert=true;
+let lift=()=>{},drop=()=>{};
+const raise=fast=>{if(!fast)lift();root.classList.toggle('fast',fast);root.classList.remove('closed');site.inert=false;scrollTo(0,0)};
+// ---- 背景の動画。幕明けと一緒に音つきで1回、そのあとは音なしでくり返す ----
+const v=$('#bg'),hero=$('.hero'),ui=()=>{$('#snd').textContent=v.muted?'音を出す':'音を消す';$('#stp').textContent=v.paused?'再生する':'止める'};
+const roll=sound=>{if(root.classList.contains('novid'))return;v.currentTime=0;v.muted=!sound;v.play().catch(()=>{v.muted=true;return v.play()}).catch(()=>{}).finally(ui)};
+const shape=()=>hero.classList.toggle('tall',v.videoHeight>v.videoWidth),lost=()=>root.classList.add('novid');
+v.onloadedmetadata=shape;v.onerror=lost;
+// 流す動画の一覧。rate＝出る割合（例：70と30なら、70%と30%）。行を足すと動画が増える
+const videos=[
+ {file:'hero.mp4',image:'hero.jpg',rate:100},
+];
+const pick=()=>{let n=Math.random()*videos.reduce((a,x)=>a+x.rate,0);const x=videos.find(x=>(n-=x.rate)<0)||videos[0];if(v.getAttribute('src')!==x.file){v.poster=x.image;v.src=x.file}};pick();
+v.onended=()=>{v.muted=true;v.play().catch(()=>{});ui()};v.onplay=v.onpause=ui;
+$('#snd').onclick=()=>{v.muted=!v.muted;if(v.paused)v.play().catch(()=>{});ui()};
+let held=false;$('#stp').onclick=()=>{held=!v.paused;v.paused?v.play().catch(()=>{}):v.pause()};
+const off=new IntersectionObserver(([e])=>{if(root.classList.contains('closed')||held||!v.muted)return;e.isIntersecting?v.play().catch(()=>{}):v.pause()});off.observe(hero);
+$('#open').onclick=()=>{raise(false);roll(true)};$('#quiet').onclick=()=>{raise(false);roll(false)};
+$('#again').onclick=()=>{$('#words').replaceChildren();v.pause();pick();scrollTo(0,0);root.classList.add('fast','closed');site.inert=true;$('#open').focus();drop()};
+// ---- 布の幕（WebGL）。使えない端末では上の簡単な幕のまま ----
+const FS=`precision highp float;uniform vec2 R;uniform float t,o;
+float H(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}
+// ひだの高さ（0=谷 1=山）。u=布の位置 y=上から下
+float F(float u,float y,float s){
+ float p=u+(N(vec2(u*.45+s,y*.55+s))-.5)*1.15+sin(t*.5+u*.7+s)*.085*y*y+sin(t*.83-u*1.3)*.035*y;
+ float a=pow(.5+.5*sin(6.2832*p),1.05),b=.5+.5*sin(6.2832*(p*1.73+N(vec2(u*.9+s,y*.8))*1.3));
+ return a*.76+b*.24*(.35+.65*y)+(N(vec2(u*4.6+s,y*2.4))-.5)*.11;}
+vec3 velvet(float h,vec2 g){
+ vec3 n=normalize(vec3(-g,1.)),L=normalize(vec3(-.42,-.5,.78));float d=max(dot(n,L),0.),rim=pow(1.-n.z,1.9);
+ vec3 c=vec3(.105,.0012,.0035)*(.12+1.15*d)+vec3(.30,.0045,.0085)*pow(d,7.)*1.25+vec3(.50,.026,.030)*rim*(.06+.94*smoothstep(-.2,.75,dot(n.xy,L.xy)))*.62;
+ return c*mix(.045,1.,smoothstep(.04,.95,h));}
+vec3 gold(float h,vec2 g,float k){vec3 n=normalize(vec3(-g,1.));float d=max(dot(n,normalize(vec3(-.42,-.5,.78))),0.);
+ return (vec3(.30,.15,.035)*(.2+d)+vec3(.95,.60,.22)*pow(d,6.)*.42)*k*mix(.15,1.,smoothstep(.0,.7,h));}
+// 布1枚：色と不透明度。hem=すその位置
+vec4 cloth(float u,float y,float s,float sl,float sg,float q,float hem,vec2 px){
+ float h=F(u,y,s),e=.018;vec2 g=vec2((F(u+e,y,s)-F(u-e,y,s))/(2.*e)*sl*sg,(F(u,y+.012,s)-F(u,y-.012,s))/.024*.07);
+ float b=hem+h*.017+(N(vec2(u*34.,s))-.5)*.004,f=b-.034;
+ vec3 c=velvet(h,g);c*=.9+.2*N(px*.85)+.12*(N(vec2(px.x*.7,px.y*.05))-.5);
+ if(q>f-.011){float w=q<f?.75+.35*sin(u*190.+q*900.):.22+.95*pow(.5+.5*sin(u*150.+N(vec2(u*16.,q*30.))*2.5),1.4);c=gold(h,g,w);c*=1.-.55*smoothstep(f+.004,f,q)*step(f,q);}
+ return vec4(c,smoothstep(b+.0016,b-.0016,q));}
+void main(){
+ vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),q=px/R;float M=R.y,full=R.x*.5,n=clamp(full/(M*.105),3.6,11.);
+ float dk=1.-smoothstep(.10,.74,o);vec3 c=vec3(0);float A=dk*.9;
+ // 舞台の床
+ float fl=smoothstep(.925,.94,q.y)*(1.-smoothstep(.0,.35,o));
+ vec3 wood=vec3(.030,.012,.007)*(.6+.8*N(vec2(px.x*.02,px.y*.9)))+vec3(.10,.004,.008)*exp(-(q.y-.94)*38.);
+ wood*=smoothstep(.935,.975,q.y)*.9+.1;c=mix(c,wood,fl);A=max(A,fl);
+ float lag=q.y*q.y*.17,g=clamp(o*1.18-lag,0.,1.);g=g*g*g*(g*(g*6.-15.)+10.);
+ float wob=sin(q.y*4.6-t*2.4)*M*.011*sin(3.1416*g);
+ float pool=mix(.30,1.32,exp(-pow(length((q-vec2(.5,.44))*vec2(1.35,1.3)),2.)*2.3));
+ float vy=q.y+smoothstep(.28,.96,o)*.3,under=1.-.86*exp(-max(vy-.145,0.)/.045);
+ float le=0.;
+ for(int i=1;i>=0;i--){float L=i==0?1.:0.,X=L>.5?px.x:R.x-px.x,f0=full+L*M*.03,ed=mix(f0,-M*.03,g)+wob,wd=max(ed,f0*.3);
+  if(L>.5)le=ed;
+  float u=(X-ed+wd)/wd*n,sl=.40*min(f0/wd,2.3);
+  float sh=.62*exp(-max(X-ed,0.)/(M*.035))*step(ed,X)*smoothstep(.965,.925,q.y);
+  if(L>.5){c*=1.-sh;A=mix(A,1.,sh*smoothstep(0.,.08,o)*(1.-smoothstep(.8,1.,o))*.8);}
+  if(X<ed+1.5){vec4 k=cloth(u,q.y,L*7.3+2.,sl,L>.5?1.:-1.,q.y,.938,px);
+   k.rgb*=pool*under*(1.+.35*smoothstep(.7,1.,q.y))*mix(.35,1.,smoothstep(0.,M*.016,ed-X));
+   k.a*=smoothstep(ed+1.,ed-1.,X);c=mix(c,k.rgb,k.a);A=mix(A,1.,k.a);}
+ }
+ // 上の飾り幕
+ if(vy<.2){float nv=max(R.x/(M*.085),5.);vec4 k=cloth(q.x*nv,vy*3.2,13.,.46,1.,vy,.128,px);
+  k.rgb*=mix(.45,1.15,exp(-pow((q.x-.5)*1.7,2.)*1.6))*(.55+.45*smoothstep(-.02,.09,vy));c=mix(c,k.rgb,k.a);A=mix(A,1.,k.a);}
+ c=pow(1.-exp(-c*2.35),vec3(.4545));c+=(H(px+fract(t))-.5)*.012;
+ gl_FragColor=vec4(clamp(c,0.,1.)*A,A);}`;
+const cv=$('#cloth'),G=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false,alpha:true});
+if(G){const mk=(k,src)=>{const h=G.createShader(k);G.shaderSource(h,src);G.compileShader(h);return h},P=G.createProgram();
+ G.attachShader(P,mk(G.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));G.attachShader(P,mk(G.FRAGMENT_SHADER,FS));G.linkProgram(P);
+ if(G.getProgramParameter(P,G.LINK_STATUS)){G.useProgram(P);G.bindBuffer(G.ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),G.STATIC_DRAW);
+  const a=G.getAttribLocation(P,'a');G.enableVertexAttribArray(a);G.vertexAttribPointer(a,2,G.FLOAT,false,0,0);
+  const U=n=>G.getUniformLocation(P,n),uR=U('R'),ut=U('t'),uo=U('o'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,TIME=4300;
+  let start=0,run=0,q=Math.min(devicePixelRatio||1,1.6),slow=0,last=0;
+  const frame=now=>{const o=start?Math.max(0,Math.min((now-start)/TIME,1)):0,w=Math.round(cv.clientWidth*q),h=Math.round(cv.clientHeight*q);
+   // 重い端末では、細かさを下げてなめらかさを守る
+   if(last&&now-last>40&&now-last<400&&++slow>14&&q>.7){q*=.8;slow=0}last=now;
+   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;G.viewport(0,0,w,h)}
+   G.uniform2f(uR,w,h);G.uniform1f(ut,still?3:now/1000%600);G.uniform1f(uo,o);G.drawArrays(G.TRIANGLES,0,3);
+   const skipped=root.classList.contains('fast')&&!root.classList.contains('closed');
+   run=o<1&&!skipped&&!still?requestAnimationFrame(frame):0};
+  root.classList.add('gl');run=requestAnimationFrame(frame);
+  if(still)addEventListener('resize',()=>requestAnimationFrame(frame));
+  lift=()=>{start=performance.now();if(!run)run=requestAnimationFrame(frame)};
+  drop=()=>{start=0;last=0;if(!run)run=requestAnimationFrame(frame)};
+  cv.addEventListener('webglcontextlost',()=>{root.classList.remove('gl');cancelAnimationFrame(run)});
+ }}
+// ==== 中身：スプレッドシートの内容で書きかわる ====
+const SHEET_URL='https://script.google.com/macros/s/AKfycbw8yGO4GGD5OA8fS0zSwskmlhwFf8mMAze_J8j0nRkMTIb7G3xD5r4e2sDmCSjF44O2iA/exec';      // 公開するとき、更新シートのURL（ウェブアプリ）を入れる
+const PREVIEW=false;      // 見本用。公開前の原稿や空の枠も見せる。公開するときは false
+let DATA={};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),web=u=>/^https?:\/\//.test(u||'')?esc(u):'';
+const md=d=>`${+d.slice(5,7)}.${+d.slice(8,10)}`,d=new Date(),today=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+const fill=(id,html)=>{$(id).hidden=!html;const a=$(`header a[data-s="${id}"]`);if(a)a.hidden=!html;return html};
+const pic=u=>web(u)?`<img src="${web(u)}" alt="" loading="lazy">`:person;
+const person='<svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="42" r="15" fill="#c6c6c6"/><path d="M10 100C10 74 24 63 40 63s30 11 30 37z" fill="#c6c6c6"/></svg>';
+const draw=D=>{
+ // それぞれに住所（#diary-20261216 など）をつける
+ const key=(list,pre,f)=>{const n={};list.forEach(x=>{const k=pre+(f(x)||'0');n[k]=(n[k]||0)+1;x.id=k+(n[k]>1?'-'+n[k]:'')})},num=t=>String(t||'').replace(/\D/g,'');
+ D.news=(D.news||[]).filter(n=>PREVIEW||!n.start||n.start<=today).sort((a,b)=>(a.start||'')<(b.start||'')?1:-1);key(D.news,'news-',n=>num(n.start));
+ D.diary=(D.diary||[]).filter(a=>a.date<=today).sort((a,b)=>a.date<b.date?1:-1);key(D.diary,'diary-',a=>num(a.date));
+ D.songs=(D.songs||[]).filter(x=>PREVIEW||!x.ph);D.songs.forEach((x,i)=>x.id='songs-'+(i+1));
+ // お知らせ：表示終了日をすぎたら、ホームからは消えて一覧にだけ残る
+ $('#news ul').innerHTML=fill('#news',D.news.filter(n=>!n.end||n.end>=today).slice(0,3).map(n=>`<li><small>${esc(n.kind)}${n.start>today?`<br><span class="tag">${md(n.start)}から表示</span>`:''}</small><div><b><a href="#${n.id}">${esc(n.title)}</a></b><p>${esc(n.body)}</p></div><a class="btn" href="${web(n.url)||'#'+n.id}">${esc(web(n.url)&&n.label||'くわしく見る')}</a></li>`).join(''));
+ // メンバー：グループごとに
+ const M=D.members=D.members||[],g=[...new Set(M.map(m=>m.group))];
+ $('#members div').innerHTML=fill('#members',g.map(n=>`<h3>${esc(n)}</h3><ul>${M.map((m,i)=>m.group!==n?'':`<li><button data-m="${i}" aria-haspopup="dialog"><figure>${pic(m.photo)}</figure><b>${esc(m.name)}</b><span>${esc(m.role)}</span></button></li>`).join('')}</ul>`).join(''));
+ // ライブ：近い4つと、最後に6/12
+ const row=(l,pit)=>`<li><time datetime="${esc(l.date)}">${md(l.date)}<small>${esc(l.week)}</small></time><div><b>${esc(l.name)}</b><span>${esc(l.place)}<br>${esc(l.info)}</span></div><a class="btn${pit?' red':''}" href="${web(l.url)||'https://lin.ee/6FQPBFk'}">${pit?'チケットを買う':web(l.url)?'予約する':'LINEで取り置き'}</a></li>`;
+ $('#list').innerHTML=(D.lives||[]).filter(l=>l.date>=today).sort((a,b)=>a.date<b.date?-1:1).slice(0,4).map(l=>row(l)).join('')+row({date:'2027-06-12',week:'土',name:'長利和季 仙台PIT ワンマンライブ “エンターテイナー Reprise”',place:'仙台PIT',info:'前売6,000円 当日6,500円',url:'https://osarikazuki.official.ec/items/167997516'},1);
+ // 運営日記：ホームには新しい2つだけ
+ $('#diary div').innerHTML=fill('#diary',D.diary.slice(0,2).map(a=>`<article>${web(a.photo)?`<img src="${web(a.photo)}" alt="" loading="lazy">`:''}<time datetime="${esc(a.date)}">${a.date.slice(0,4)}.${md(a.date)}</time><h3><a href="#${a.id}">${esc(a.title)}</a></h3><p>${esc(a.body)}</p><a class="go2" href="#${a.id}">続きを読む</a></article>`).join(''));
+ // 協賛：ロゴと、クラファン支援者のお名前
+ const S=D.sponsors||[],fan=S.filter(x=>x.kind==='クラファン支援者'),co=S.filter(x=>x.kind!=='クラファン支援者');
+ const logo=x=>{const t=web(x.logo)?`<img src="${web(x.logo)}" alt="${esc(x.name)}" loading="lazy">`:esc(x.name);return`<li class="${x.size==='大'?'big':''}">${web(x.url)?`<a href="${web(x.url)}">${t}</a>`:`<span>${t}</span>`}</li>`};
+ $('#sponsors div').innerHTML=fill('#sponsors',co.length||fan.length?(co.length?`<ul>${[...co].sort((a,b)=>(b.size==='大')-(a.size==='大')).map(logo).join('')}</ul>`:'')+(fan.length?`<h3>クラウドファンディングでご支援くださったみなさま</h3><p>${fan.map(x=>esc(x.name)+(x.word?`「${esc(x.word)}」`:'')).join('　')}</p>`:''):PREVIEW?'<ul><li class="big"><span class="ph">ロゴ（大）が入ります</span></li><li class="big"><span class="ph">ロゴ（大）が入ります</span></li>'+'<li><span class="ph">ロゴが入ります</span></li>'.repeat(4)+'</ul>':'');
+};
+if(!PREVIEW)DATA={};   // 公開版では、シートで許可された内容だけを出す（下書きは出さない）
+// ---- 一覧ページ（News・Songs・Diary）。1ページの中で、続けて読める ----
+let oldest=false;
+const ymd=t=>t?`${t.slice(0,4)}.${md(t)}`:'';
+const PAGES={
+ news:{h:'News',p:'お知らせ',back:'#news',toc:n=>ymd(n.start),one:n=>`<span class="k">${ymd(n.start)}　${esc(n.kind)}${n.start>today?`　<span class="tag">${md(n.start)}から表示</span>`:''}</span><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${web(n.url)?`<div class="act"><a class="btn" href="${web(n.url)}">${esc(n.label||'くわしく見る')}</a></div>`:''}`},
+ songs:{h:'Songs',p:'当日までに聴いておきたい曲',back:'#songs',one:x=>`${web(x.photo)?`<img src="${web(x.photo)}" alt="" loading="lazy">`:''}<span class="k">${esc(x.lead)}</span><h3>${esc(x.name)}</h3><p>${esc(x.body)}</p>${web(x.movie)||web(x.listen)?`<div class="act">${web(x.movie)?`<a class="btn" href="${web(x.movie)}">映像を見る</a>`:''}${web(x.listen)?`<a class="btn" href="${web(x.listen)}">曲を聴く</a>`:''}</div>`:''}${x.fav?`<blockquote><b>${esc(x.favby)}の一曲</b>${esc(x.fav)}</blockquote>`:''}`},
+ diary:{h:'Diary',p:'運営日記。ワンマンライブができるまで',back:'#diary',toc:a=>ymd(a.date),one:a=>`<time datetime="${esc(a.date)}">${ymd(a.date)}</time><h3>${esc(a.title)}</h3>${web(a.photo)?`<img src="${web(a.photo)}" alt="" loading="lazy">`:''}<p>${esc(a.body)}</p>${web(a.url)?`<div class="act"><a class="btn" href="${web(a.url)}">くわしく見る</a></div>`:''}<small>書いた人：${esc(a.by)}</small>`}};
+const main=$('main'),page=$('#page');
+const show=(kind,id)=>{const P=PAGES[kind];let L=[...(DATA[kind]||[])];if(kind==='diary'&&oldest)L.reverse();
+ page.innerHTML=`<section class="band pg"><a class="back" href="${P.back}">← ホームに戻る</a><h2 tabindex="-1">${P.h}</h2><p>${P.p}</p>
+ ${kind==='diary'&&L.length>1?`<div class="order"><button data-o="0" aria-pressed="${!oldest}">新しい順</button><button data-o="1" aria-pressed="${oldest}">はじめから読む</button></div>`:''}
+ <div class="two"><details class="toc"${innerWidth>760?' open':''}><summary>目次</summary><ol>${L.map(x=>`<li><a href="#${x.id}">${P.toc?`<time>${P.toc(x)}</time>`:''}${esc(x.name||x.title)}</a></li>`).join('')}</ol></details>
+ <div class="feed">${L.length?L.map(x=>`<article id="${x.id}"${x.ph?' class="ph2"':''}>${P.one(x)}</article>`).join(''):'<p>準備中です。</p>'}<div class="act"><a class="btn red" href="#ticket">チケットを見る</a><a class="btn" href="${P.back}">ホームに戻る</a></div></div></div></section>`;
+ page.dataset.k=kind;const t=id!=='all'&&document.getElementById(kind+'-'+id);t?t.scrollIntoView():scrollTo(0,0)};
+const route=()=>{const m=location.hash.match(/^#(news|songs|diary)-([\w-]+)$/);
+ if(m){if(root.classList.contains('closed'))raise(true);const same=!page.hidden&&page.dataset.k===m[1]&&m[2]!=='all';main.hidden=true;page.hidden=false;v.pause();
+  if(same){const t=document.getElementById(m[0].slice(1));if(t)return t.scrollIntoView()}show(m[1],m[2])}
+ else{const was=!page.hidden;page.hidden=true;main.hidden=false;if(was&&!held&&!root.classList.contains('novid')){v.muted=true;v.play().catch(()=>{})}
+  if(was){const t=location.hash.length>1&&document.getElementById(location.hash.slice(1));t?t.scrollIntoView():scrollTo(0,0)}}};
+addEventListener('hashchange',route);
+page.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){oldest=b.dataset.o==='1';show('diary','all')}});
+// ---- 歌詞のテロップ。シートの言葉を、順番をまぜて、ぜんぶ出るまで重複なしで流す ----
+const box=$('#words'),SPOT={pc:[[5,11],[33,7],[47,27],[60,15],[50,50],[62,66],[41,76]]};
+let bag=[],from,lastSpot='',shown=0;
+const word=()=>{const W=DATA.words||[],sp=innerWidth<=760;
+ if(!W.length||document.hidden||main.hidden||held||root.classList.contains('closed')||scrollY>hero.offsetHeight*.6||box.childElementCount>=(sp?1:2))return;
+ if(from!==W){bag=[];from=W}if(!bag.length)bag=[...W].sort(()=>Math.random()-.5);
+ const w=bag.pop();if([...box.children].some(e=>e.dataset.t===w.text))return;   // 同じ言葉を二重に出さない
+ const a=document.createElement('a'),i=(DATA.songs||[]).findIndex(q=>q.name===w.song&&!q.ph),g=w.url||(i>=0&&DATA.songs[i].listen)||'',u=/^https?:/.test(g)?g:'';
+ a.href=u||(i>=0?'#'+DATA.songs[i].id:'#songs-all');if(u){a.target='_blank';a.rel='noopener'}   // リンクがなければ、曲の紹介ページへ
+ a.tabIndex=-1;a.dataset.t=w.text;a.textContent=String(w.text).replace(/\r/g,'').trim();const t=document.createElement('small');t.textContent='♪ '+(w.song||'曲を聴く');a.append(t);
+ const end=()=>a.remove();a.onanimationend=end;if(matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(end,8000);box.append(a);
+ // 改行はシートのとおり。長い行は、入るところまで文字を小さくする。それでも長いときだけ折り返す
+ let f=parseFloat(getComputedStyle(a).fontSize);const min=sp?14:17;while(a.scrollWidth>a.clientWidth&&f>min)a.style.fontSize=(f=Math.max(min,f-.5))+'px';if(a.scrollWidth>a.clientWidth)a.classList.add('wrap');
+ // 題名・ボタン・ほかの言葉と重ならない場所だけを選ぶ
+ const R=e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()},H=hero.getBoundingClientRect(),W2=a.offsetWidth,H2=a.offsetHeight;
+ const busy=[...document.querySelectorAll('#home>div:not(#words)>*,#home nav button')].map(e=>e.matches('a,button')?e.getBoundingClientRect():R(e)).concat([...box.children].filter(e=>e!==a).map(e=>({left:H.left+e.offsetLeft,top:H.top+e.offsetTop,right:H.left+e.offsetLeft+e.offsetWidth,bottom:H.top+e.offsetTop+e.offsetHeight})));
+ // スマホは画面の高さがまちまちなので、毎回ちがう候補を60か所つくって選ぶ
+ const ok=(sp?Array.from({length:60},()=>[2+Math.random()*Math.max(0,97-100*W2/H.width-2),2+Math.random()*50]):SPOT.pc).filter(q=>{const l=H.left+H.width*q[0]/100,t=H.top+H.height*q[1]/100;return q+''!==lastSpot&&l+W2<H.right-8&&t+H2+16<(sp?busy[0].top:H.bottom)&&!busy.some(b=>l<b.right+10&&b.left-10<l+W2&&t-4<b.bottom&&b.top<t+H2+10)});
+ if(!ok.length){a.remove();bag.push(w);return}
+ const q=ok[Math.random()*ok.length|0];lastSpot=q+'';a.style.left=q[0]+'%';a.style.top=q[1]+'%'};
+setInterval(()=>{shown=root.classList.contains('closed')?0:shown+1;if(shown>=2)word()},2600);   // 幕が開ききってから始まる
+// ---- メンバーのポップアップ ----
+const pop=$('#pop');let cur=0;
+const open=i=>{const M=DATA.members,m=M[cur=(i+M.length)%M.length],L=[['Instagram',m.instagram],['X',m.x],['YouTube',m.youtube],['Webサイト',m.url]].filter(l=>web(l[1]));
+ pop.innerHTML=`<button class="x" aria-label="閉じる">×</button><div class="pop"><div class="pics">${pic(m.photo)}${web(m.photo2)||!web(m.photo)?pic(m.photo2):''}</div><div><h3 id="popn">${esc(m.name)}</h3><p class="r">${esc(m.group)}　${esc(m.role)}</p>${m.word?`<p class="w">${esc(m.word)}</p>`:PREVIEW?'<p class="w ph2">ひとことが入ります</p>':''}${m.bio?`<p class="b">${esc(m.bio)}</p>`:PREVIEW?'<p class="b ph2">紹介文が入ります。どんな音楽をしている人か、このライブへの気持ちなどを、3〜4行で。</p>':''}<div class="sns">${L.length?L.map(l=>`<a class="btn" href="${web(l[1])}">${l[0]}</a>`).join(''):PREVIEW?'<span class="btn">Instagram</span><span class="btn">X</span><span class="btn">YouTube</span>':''}</div></div><div class="nx"><button data-n="-1">← 前の人</button><button data-n="1">次の人 →</button></div></div>`;
+ if(!pop.open)pop.showModal();pop.scrollTop=0};
+$('#members').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)open(+b.dataset.m)});
+pop.addEventListener('click',e=>{const n=e.target.closest('[data-n]');if(n)open(cur+ +n.dataset.n);else if(e.target===pop||e.target.closest('.x'))pop.close()});
+pop.addEventListener('keydown',e=>{if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
+if(!PREVIEW)DATA={};   // 公開版では、シートで許可された内容だけを出す（下書きは出さない）
+const paint=()=>{draw(DATA);if(!page.hidden)show(page.dataset.k,(location.hash.match(/-(.+)$/)||[])[1]||'all')};
+paint();route();
+
+// ==== テスト用の帯。本番のサイトには入れない ====
+{const bar=document.createElement('div');bar.id='test';
+bar.innerHTML=`<style>#test{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:10px;align-items:center;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#fff;color:#111;border-top:1px solid #111;font:400 14px/1.5 var(--jp)}#test span{flex:1;min-width:0}#test button{flex:none;min-height:40px;padding:6px 14px;border:1px solid #111;border-radius:6px;background:#fff;color:#111;font:inherit;cursor:pointer}#test .ng{color:#a30f1b;font-weight:700}@media(max-width:760px){#test i{display:none}}#test i{font-style:normal}</style><span role="status">読んでいます…</span><button>読み直す</button><button>帯を消す</button>`;
+document.body.append(bar);
+const [go,off]=bar.querySelectorAll('button'),msg=bar.querySelector('span'),names={news:'お知らせ',songs:'楽曲',words:'歌詞',members:'メンバー',sponsors:'協賛',diary:'日記',lives:'ライブ'};let old='',busy=false;
+const read=async()=>{if(busy)return;busy=true;try{const x=await(await fetch(SHEET_URL)).json(),s=JSON.stringify(x);if(s!==old){old=s;DATA=x;paint()}
+ msg.className='';msg.innerHTML='テスト用　'+new Date().toLocaleTimeString('ja-JP')+'<i>　'+Object.entries(names).map(([k,n])=>n+(x[k]||[]).length).join('・')+'</i>'}
+catch(e){msg.className='ng';msg.textContent='シートを読めませんでした'}busy=false};
+go.onclick=()=>{msg.textContent='読んでいます…';read()};off.onclick=()=>bar.remove();read();setInterval(()=>{if(!document.hidden)read()},15000)}
+// ---- 仮の絵：ステージから見た客席 ----
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,mix=(a,b,t)=>a+(b-a)*t;
+const crowd=(y,r,c,gap,arms)=>{let o='';for(let x=-20+rnd()*gap;x<930;x+=gap*(.85+rnd()*.35)){const h=y+rnd()*r*.8;
+ if(rnd()<arms){const s=rnd()<.5?-1:1,e=h-r*(2.6+rnd()*1.4);o+=`<path d="M${x+s*r*1.15} ${h+r*2}Q${x+s*r*1.9} ${h-r*.2} ${x+s*r*(1.1+rnd()*.7)} ${e}" fill="none" stroke="${c}" stroke-width="${r*.62}" stroke-linecap="round"/>`}
+ o+=`<circle cx="${x}" cy="${h}" r="${r}" fill="${c}"/><path d="M${x-r*1.9} ${h+r*9}V${h+r*2.6}Q${x-r*1.8} ${h+r*1.25} ${x} ${h+r*1.2}Q${x+r*1.8} ${h+r*1.25} ${x+r*1.9} ${h+r*2.6}V${h+r*9}z" fill="${c}"/>`}return o};
+const beam=(x,a,b,o)=>`<polygon points="${x-7},0 ${x+7},0 ${b},640 ${a},640" fill="#fff" opacity="${o}"/>`;
+const T=735,B=900,N=21,tx=i=>mix(105,795,i/N),bx=i=>mix(-30,930,i/N);let keys='';
+for(let i=1;i<N;i++)keys+=`<path d="M${tx(i)} ${T}L${bx(i)} ${B}" stroke="#8b8b8b" stroke-width="1.6"/>`;
+for(let i=1;i<N;i++)if([1,1,0,1,1,1,0][(i-1)%7]){const t=.56,w=.3,y=mix(T,B,t),p=(k,q)=>mix(tx(k),bx(k),q);keys+=`<polygon points="${p(i-w,0)},${T} ${p(i+w,0)},${T} ${p(i+w,t)},${y} ${p(i-w,t)},${y}" fill="#0b0b0b"/><polygon points="${p(i-w*.6,0)},${T} ${p(i+w*.6,0)},${T} ${p(i+w*.6,t-.1)},${y-16} ${p(i-w*.6,t-.1)},${y-16}" fill="#3b3b3b"/>`}
+$('#kv').innerHTML=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9c9c9c"/><stop offset=".62" stop-color="#e9e9e9"/></linearGradient><linearGradient id="mic" x2="1"><stop stop-color="#f2f2f2"/><stop offset="1" stop-color="#5c5c5c"/></linearGradient><pattern id="net" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H9M0 0V9" stroke="#333" stroke-width="1.5"/></pattern></defs>
+<rect width="900" height="900" fill="url(#sky)"/>${beam(140,-40,250,.34)}${beam(360,210,470,.42)}${beam(590,430,720,.5)}${beam(790,680,990,.34)}
+<g>${crowd(500,11,'#bdbdbd',27,.3)}${crowd(540,16,'#989898',38,.42)}${crowd(588,23,'#6a6a6a',55,.48)}${crowd(650,32,'#3a3a3a',78,.45)}</g>
+<path d="M612 700V452L560 408" fill="none" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(-52 540 392)"><path d="M523 400h34l-7 92h-20z" fill="#141414"/><path d="M528 408h6l2 78h-4z" fill="#777"/><rect x="514" y="390" width="52" height="13" rx="4" fill="#4a4a4a"/><ellipse cx="540" cy="362" rx="34" ry="37" fill="url(#mic)"/><ellipse cx="540" cy="362" rx="34" ry="37" fill="url(#net)"/></g>
+<polygon points="78,684 822,684 800,735 100,735" fill="#111"/><polygon points="78,684 822,684 821,688 79,688" fill="#777"/>${[0,1,2,3,4].map(i=>`<ellipse cx="${170+i*36}" cy="710" rx="8" ry="6" fill="#555"/>`).join('')}<rect x="400" y="700" width="104" height="20" rx="2" fill="#e9e9e9"/>
+<polygon points="105,735 795,735 930,900 -30,900" fill="#fbfbfb"/>${keys}<polygon points="100,735 800,735 806,742 94,742" fill="#0b0b0b" opacity=".35"/><polygon points="78,684 105,735 -30,900 -90,900" fill="#161616"/><polygon points="822,684 795,735 930,900 990,900" fill="#161616"/>`;
+$('#wave').innerHTML=Array.from({length:61},(_,i)=>{const t=i/60,h=18+250*Math.sin(Math.PI*t)**1.4*(.35+.65*Math.abs(Math.sin(i*1.7)*Math.cos(i*.53)));return`<rect x="${32+i*8.9}" y="${250-h/2}" width="3" rx="1.5" height="${h}" fill="#fff"/>`}).join('');
+}
+</script>
+</body>
+</html>
