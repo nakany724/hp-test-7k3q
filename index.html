@@ -209,7 +209,7 @@ footer button{min-height:44px;padding:0;border:0;background:none;color:inherit;f
 </div></section>
 <style>
 .sp ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:clamp(36px,5vw,72px) 0 0;padding:0}.sp li.big{grid-column:span 2}
-.sp li>*{display:grid;place-items:center;height:120px;padding:16px;border:1px solid var(--line);text-align:center;font-size:16px;line-height:1.6;text-decoration:none}.sp li.big>*{height:170px;font-size:20px}.sp li img{max-width:100%;max-height:100%}
+.sp li>*{display:grid;place-items:center;height:120px;padding:16px;border:1px solid var(--line);text-align:center;font-size:16px;line-height:1.6;text-decoration:none}.sp li.big>*{height:170px;font-size:20px}.sp li img{max-width:84%;max-height:100%}
 .sp .ph{border-style:dashed;color:var(--sub);font-size:15px!important}.sp h3{margin:56px 0 12px;font:500 18px/1.6 var(--jp)}
 @media(max-width:760px){.sp ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -321,7 +321,9 @@ let DATA={};
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),web=u=>/^https?:\/\//.test(u||'')?esc(u):'';
 const md=d=>`${+d.slice(5,7)}.${+d.slice(8,10)}`,d=new Date(),today=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
 const fill=(id,html)=>{$(id).hidden=!html;const a=$(`header a[data-s="${id}"]`);if(a)a.hidden=!html;return html};
-const pic=u=>web(u)?`<img src="${web(u)}" alt="" loading="lazy">`:person;
+// 画像のリンク。Googleドライブの共有リンクなら、画像として表示できる形に直す
+const img=u=>{const g=/^https:\/\/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/.exec(u||'')||/^https:\/\/lh3\.googleusercontent\.com\/d\/([\w-]{20,})$/.exec(u||'');return g?`https://lh3.googleusercontent.com/d/${g[1]}=w1400`:web(u)};
+const pic=u=>img(u)?`<img src="${img(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:person;
 const person='<svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="42" r="15" fill="#c6c6c6"/><path d="M10 100C10 74 24 63 40 63s30 11 30 37z" fill="#c6c6c6"/></svg>';
 const draw=D=>{
  // それぞれに住所（#diary-20261216 など）をつける
@@ -338,10 +340,10 @@ const draw=D=>{
  const row=(l,pit)=>`<li><time datetime="${esc(l.date)}">${md(l.date)}<small>${esc(l.week)}</small></time><div><b>${esc(l.name)}</b><span>${esc(l.place)}<br>${esc(l.info)}</span></div><a class="btn${pit?' red':''}" href="${web(l.url)||'https://lin.ee/6FQPBFk'}">${pit?'チケットを買う':web(l.url)?'予約する':'LINEで取り置き'}</a></li>`;
  $('#list').innerHTML=(D.lives||[]).filter(l=>l.date>=today).sort((a,b)=>a.date<b.date?-1:1).slice(0,4).map(l=>row(l)).join('')+row({date:'2027-06-12',week:'土',name:'長利和季 仙台PIT ワンマンライブ “エンターテイナー Reprise”',place:'仙台PIT',info:'前売6,000円 当日6,500円',url:'https://osarikazuki.official.ec/items/167997516'},1);
  // 運営日記：ホームには新しい2つだけ
- $('#diary div').innerHTML=fill('#diary',D.diary.slice(0,2).map(a=>`<article>${web(a.photo)?`<img src="${web(a.photo)}" alt="" loading="lazy">`:''}<time datetime="${esc(a.date)}">${a.date.slice(0,4)}.${md(a.date)}</time><h3><a href="#${a.id}">${esc(a.title)}</a></h3><p>${esc(a.body)}</p><a class="go2" href="#${a.id}">続きを読む</a></article>`).join(''));
+ $('#diary div').innerHTML=fill('#diary',D.diary.slice(0,2).map(a=>`<article>${img(a.photo)?`<img src="${img(a.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<time datetime="${esc(a.date)}">${a.date.slice(0,4)}.${md(a.date)}</time><h3><a href="#${a.id}">${esc(a.title)}</a></h3><p>${esc(a.body)}</p><a class="go2" href="#${a.id}">続きを読む</a></article>`).join(''));
  // 協賛：ロゴと、クラファン支援者のお名前
  const S=D.sponsors||[],fan=S.filter(x=>x.kind==='クラファン支援者'),co=S.filter(x=>x.kind!=='クラファン支援者');
- const logo=x=>{const t=web(x.logo)?`<img src="${web(x.logo)}" alt="${esc(x.name)}" loading="lazy">`:esc(x.name);return`<li class="${x.size==='大'?'big':''}">${web(x.url)?`<a href="${web(x.url)}">${t}</a>`:`<span>${t}</span>`}</li>`};
+ const logo=x=>{const t=img(x.logo)?`<img src="${img(x.logo)}" alt="${esc(x.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(this.alt)">`:esc(x.name);return`<li class="${x.size==='大'?'big':''}">${web(x.url)?`<a href="${web(x.url)}">${t}</a>`:`<span>${t}</span>`}</li>`};
  $('#sponsors div').innerHTML=fill('#sponsors',co.length||fan.length?(co.length?`<ul>${[...co].sort((a,b)=>(b.size==='大')-(a.size==='大')).map(logo).join('')}</ul>`:'')+(fan.length?`<h3>クラウドファンディングでご支援くださったみなさま</h3><p>${fan.map(x=>esc(x.name)+(x.word?`「${esc(x.word)}」`:'')).join('　')}</p>`:''):PREVIEW?'<ul><li class="big"><span class="ph">ロゴ（大）が入ります</span></li><li class="big"><span class="ph">ロゴ（大）が入ります</span></li>'+'<li><span class="ph">ロゴが入ります</span></li>'.repeat(4)+'</ul>':'');
 };
 if(!PREVIEW)DATA={};   // 公開版では、シートで許可された内容だけを出す（下書きは出さない）
@@ -350,8 +352,8 @@ let oldest=false;
 const ymd=t=>t?`${t.slice(0,4)}.${md(t)}`:'';
 const PAGES={
  news:{h:'News',p:'お知らせ',back:'#news',toc:n=>ymd(n.start),one:n=>`<span class="k">${ymd(n.start)}　${esc(n.kind)}${n.start>today?`　<span class="tag">${md(n.start)}から表示</span>`:''}</span><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${web(n.url)?`<div class="act"><a class="btn" href="${web(n.url)}">${esc(n.label||'くわしく見る')}</a></div>`:''}`},
- songs:{h:'Songs',p:'当日までに聴いておきたい曲',back:'#songs',one:x=>`${web(x.photo)?`<img src="${web(x.photo)}" alt="" loading="lazy">`:''}<span class="k">${esc(x.lead)}</span><h3>${esc(x.name)}</h3><p>${esc(x.body)}</p>${web(x.movie)||web(x.listen)?`<div class="act">${web(x.movie)?`<a class="btn" href="${web(x.movie)}">映像を見る</a>`:''}${web(x.listen)?`<a class="btn" href="${web(x.listen)}">曲を聴く</a>`:''}</div>`:''}${x.fav?`<blockquote><b>${esc(x.favby)}の一曲</b>${esc(x.fav)}</blockquote>`:''}`},
- diary:{h:'Diary',p:'運営日記。ワンマンライブができるまで',back:'#diary',toc:a=>ymd(a.date),one:a=>`<time datetime="${esc(a.date)}">${ymd(a.date)}</time><h3>${esc(a.title)}</h3>${web(a.photo)?`<img src="${web(a.photo)}" alt="" loading="lazy">`:''}<p>${esc(a.body)}</p>${web(a.url)?`<div class="act"><a class="btn" href="${web(a.url)}">くわしく見る</a></div>`:''}<small>書いた人：${esc(a.by)}</small>`}};
+ songs:{h:'Songs',p:'当日までに聴いておきたい曲',back:'#songs',one:x=>`${img(x.photo)?`<img src="${img(x.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="k">${esc(x.lead)}</span><h3>${esc(x.name)}</h3><p>${esc(x.body)}</p>${web(x.movie)||web(x.listen)?`<div class="act">${web(x.movie)?`<a class="btn" href="${web(x.movie)}">映像を見る</a>`:''}${web(x.listen)?`<a class="btn" href="${web(x.listen)}">曲を聴く</a>`:''}</div>`:''}${x.fav?`<blockquote><b>${esc(x.favby)}の一曲</b>${esc(x.fav)}</blockquote>`:''}`},
+ diary:{h:'Diary',p:'運営日記。ワンマンライブができるまで',back:'#diary',toc:a=>ymd(a.date),one:a=>`<time datetime="${esc(a.date)}">${ymd(a.date)}</time><h3>${esc(a.title)}</h3>${img(a.photo)?`<img src="${img(a.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<p>${esc(a.body)}</p>${web(a.url)?`<div class="act"><a class="btn" href="${web(a.url)}">くわしく見る</a></div>`:''}<small>書いた人：${esc(a.by)}</small>`}};
 const main=$('main'),page=$('#page');
 const show=(kind,id)=>{const P=PAGES[kind];let L=[...(DATA[kind]||[])];if(kind==='diary'&&oldest)L.reverse();
  page.innerHTML=`<section class="band pg"><a class="back" href="${P.back}">← ホームに戻る</a><h2 tabindex="-1">${P.h}</h2><p>${P.p}</p>
